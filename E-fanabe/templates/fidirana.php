@@ -82,6 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .tsindry-hiditra { background-color: #1877f2; border: none; color: white; font-weight: bold; padding: 10px; width: 100%; border-radius: 5px; margin-bottom: 15px; }
         .tsindry-hiditra:hover { background-color: #166fe5; }
     </style>
+    <?php include __DIR__ . '/pwa_head.php'; ?>
 </head>
 <body class="tany-mainty">
     <div class="container">

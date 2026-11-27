@@ -26,7 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="mg">
-<head><meta charset="UTF-8"><title>Ovaina mpampianatra</title></head>
+<head><meta charset="UTF-8"><title>Ovaina mpampianatra</title>    <?php include __DIR__ . '/../pwa_head.php'; ?>
+</head>
 <body>
 <h2>Ovaina mpampianatra</h2>
 <form method="post">

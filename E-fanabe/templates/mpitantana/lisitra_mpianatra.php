@@ -27,6 +27,7 @@ if ($kilasy_voafantina && in_array($kilasy_voafantina, $kilasy_liste)) {
     <style>
         .profil-mpianatra { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
     </style>
+    <?php include __DIR__ . '/../pwa_head.php'; ?>
 </head>
 
 <body class="tany-fototra">

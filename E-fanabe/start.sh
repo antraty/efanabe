@@ -24,16 +24,15 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-if [[ -d "$ROOT_DIR/chatbot/Boty/.venv" ]]; then
+if [[ -x "$ROOT_DIR/chatbot/Boty/.venv/bin/uvicorn" ]]; then
     echo "Lancement de Boty Malagasy sur http://127.0.0.1:$BOT_PORT ..."
     (
         cd "$ROOT_DIR/chatbot/Boty"
-        source .venv/bin/activate
-        exec uvicorn lohany.fanombohana:fampiharana --host 127.0.0.1 --port "$BOT_PORT"
+        exec .venv/bin/uvicorn lohany.fanombohana:fampiharana --host 127.0.0.1 --port "$BOT_PORT"
     ) &
     BOT_PID=$!
 else
-    echo "Note : chatbot/Boty/.venv introuvable (le chatbot ne sera pas lancé)."
+    echo "Note : uvicorn absent dans chatbot/Boty/.venv (le chatbot ne sera pas lancé)."
 fi
 
 # 3. Démarrer le serveur PHP au premier plan
