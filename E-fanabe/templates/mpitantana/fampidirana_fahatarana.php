@@ -1,5 +1,7 @@
 <?php
-$mpampifandray = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
+require_once __DIR__ . '/../../config/auth.php';
+require_role('admin');
+require_once __DIR__ . '/../../config/db.php';
 
 $sokajy = $_GET['sokajy'] ?? '';
 $id_persona = $_GET['id_persona'] ?? 0;

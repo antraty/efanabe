@@ -1,6 +1,6 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) session_start();
-$pdo = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
+require_once __DIR__ . '/../config/db.php';
 $classe_eleve = $_SESSION['kilasy'] ?? '';
 // Récupérer toutes les matières où il y a du contenu pour cette classe
 $stmt = $pdo->prepare("

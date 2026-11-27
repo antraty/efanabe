@@ -1,6 +1,7 @@
 <?php
-session_start();
-$pdo = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
+require_once __DIR__ . '/../../config/auth.php';
+require_role('admin');
+require_once __DIR__ . '/../../config/db.php';
 
 
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;

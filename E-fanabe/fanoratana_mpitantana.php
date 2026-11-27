@@ -1,30 +1,30 @@
 <?php
-$pdo = new PDO("mysql:host=localhost;dbname=e_fanabe;charset=utf8mb4", "root", "");
+require_once __DIR__ . '/config/db.php';
 $success = $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $anarana = trim($_POST['anarana'] ?? '');
-    $mailaka= trim($_POST['mailaka'] ?? '');
+    $mailaka = trim($_POST['mailaka'] ?? '');
     $tenimiafina = $_POST['tenimiafina'] ?? '';
     $tenimiafina2 = $_POST['tenimiafina2'] ?? '';
 
-    if (!$anarana|| !$mailaka || !$tenimiafina || !$tenimiafina2) {
-        $error = "Tous les champs sont obligatoires.";
+    if (!$anarana || !$mailaka || !$tenimiafina || !$tenimiafina2) {
+        $error = "Fenoina avokoa ny saha rehetra.";
     } elseif (!filter_var($mailaka, FILTER_VALIDATE_EMAIL)) {
         $error = "Tsy azo raisina ny adiresy mailaka.";
     } elseif ($tenimiafina !== $tenimiafina2) {
-        $error = "Tsy mifanaraka ny tenimifinao";
+        $error = "Tsy mifanaraka ny tenimiafinao.";
     } else {
-        // Manamarina raha efa misy mailaka
         $stmt = $pdo->prepare("SELECT id FROM admins WHERE mailaka = ?");
         $stmt->execute([$mailaka]);
         if ($stmt->fetch()) {
-            $error = "Efa niasa ity mailaka ity";
+            $error = "Efa niasa ity mailaka ity.";
         } else {
             $hash = password_hash($tenimiafina, PASSWORD_DEFAULT);
             $stmt = $pdo->prepare("INSERT INTO admins (anarana, mailaka, tenimiafina) VALUES (?, ?, ?)");
             $stmt->execute([$anarana, $mailaka, $hash]);
-            $success = "Voasoratra soa amantsara ny mpitantanana !";
+            header("Location: templates/fidirana.php?created=1");
+            exit;
         }
     }
 }
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="col-md-5">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0">FAnoratna Mpitantana</h3>
+                    <h3 class="mb-0">Fanoratana Mpitantana</h3>
                 </div>
                 <div class="card-body">
                     <?php if($success): ?>
@@ -53,11 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php endif; ?>
                     <form method="post">
                         <div class="mb-3">
-                            <label class="form-label">Anarana </label>
+                            <label class="form-label">Anarana</label>
                             <input type="text" name="anarana" class="form-control" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Adirey mailaka</label>
+                            <label class="form-label">Adiresy mailaka</label>
                             <input type="email" name="mailaka" class="form-control" required>
                         </div>
                         <div class="mb-3">

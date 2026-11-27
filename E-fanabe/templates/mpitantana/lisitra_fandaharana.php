@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/../../config/auth.php';
+require_role('admin');
+require_once __DIR__ . '/../../config/db.php';
 // Connexion
-$mpampifandray = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
 $fanontaniana = $mpampifandray->query("SELECT * FROM fandaharana ORDER BY daty DESC, ora_manomboka");
 ?>
 <!DOCTYPE html>

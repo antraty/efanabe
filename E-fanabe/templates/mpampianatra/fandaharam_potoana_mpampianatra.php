@@ -1,10 +1,11 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../config/auth.php';
+require_role('mpampianatra');
+require_once __DIR__ . '/../../config/db.php';
 if (!isset($_SESSION['id']) || $_SESSION['profil'] !== 'mpampianatra') {
     header('Location: ../fidirana.php');
     exit;
 }
-$mpampifandray = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
 $id_mpampianatra = $_SESSION['id'];
 
 // Ireo fandaharana an'ny mpampianatra

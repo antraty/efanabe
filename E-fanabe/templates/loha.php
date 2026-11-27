@@ -1,13 +1,7 @@
 <?php
+require_once __DIR__ . '/../config/db.php';
 
 $avatar = "https://via.placeholder.com/40"; // sary par défaut
-
-// FAngalana sary any amin'ny mpampiasa
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
-} catch (Exception $e) {
-   
-}
 
 if (isset($_SESSION['id']) && isset($_SESSION['profil'])) {
     $id = $_SESSION['id'];
@@ -17,14 +11,14 @@ if (isset($_SESSION['id']) && isset($_SESSION['profil'])) {
         $stmt->execute([$id]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!empty($user['sary'])) {
-            $avatar = "/mpitantana/rakitra_sary/mpampianatra/" . htmlspecialchars($user['sary']);
+            $avatar = "/templates/mpitantana/rakitra_sary/mpampianatra/" . htmlspecialchars($user['sary']);
         }
     } elseif ($profil === 'mpianatra') {
         $stmt = $pdo->prepare("SELECT sary FROM mpianatra WHERE id=?");
         $stmt->execute([$id]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!empty($user['sary'])) {
-            $avatar = "/mpitantana/rakitra_sary/mpianatra/" . htmlspecialchars($user['sary']);
+            $avatar = "/templates/mpitantana/rakitra_sary/mpianatra/" . htmlspecialchars($user['sary']);
         }
     }
 }

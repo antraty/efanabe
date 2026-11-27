@@ -1,6 +1,7 @@
 <?php
-session_start();
-$mpampifandray = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
+require_once __DIR__ . '/../../config/auth.php';
+require_role('admin');
+require_once __DIR__ . '/../../config/db.php';
 
 // Récupérer tous les mpampianatra
 $mpampianatra_liste = $mpampifandray->query("SELECT id, anarana, fanampiny FROM mpampianatra ORDER BY anarana")->fetchAll(PDO::FETCH_ASSOC);

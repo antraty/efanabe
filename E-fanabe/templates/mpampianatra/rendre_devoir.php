@@ -1,6 +1,7 @@
 <?php
-session_start();
-$pdo = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
+require_once __DIR__ . '/../../config/auth.php';
+require_role('mpampianatra');
+require_once __DIR__ . '/../../config/db.php';
 
 $id_mpianatra = $_SESSION['id'];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fichier'])) {

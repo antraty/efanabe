@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/../../config/auth.php';
+require_role('admin');
+require_once __DIR__ . '/../../config/db.php';
 // Connexion et récupération des élèves (inchangé)
-$mpampifandray = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
 
 $kilasy_requete = $mpampifandray->query("SELECT DISTINCT kilasy FROM mpianatra ORDER BY kilasy ASC");
 $kilasy_liste = $kilasy_requete->fetchAll(PDO::FETCH_COLUMN);

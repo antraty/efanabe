@@ -2,11 +2,11 @@
 // Message à envoyer au chatbot Python
 $message = "Bonjour, comment vas-tu ?";
 
-// Préparation des données à envoyer en JSON
-$data = json_encode(['message' => $message]);
+// Préparation des données à envoyer en JSON (format attendu par chatbot/Boty/lohany/fanombohana.py)
+$data = json_encode(['fanontaniana' => $message]);
 
-// URL de l'API Python FastAPI (le backend Python doit être lancé dans le dossier "chatbot")
-$pythonApiUrl = 'http://localhost:5000/chatbot';
+// URL de l'API Python FastAPI (le backend Python doit être lancé dans chatbot/Boty)
+$pythonApiUrl = 'http://127.0.0.1:8000/manontany';
 
 // Initialisation de la requête cURL
 $ch = curl_init($pythonApiUrl);
@@ -28,8 +28,8 @@ curl_close($ch);
 $response = json_decode($result, true);
 
 // Affichage de la réponse du chatbot
-if (isset($response['response'])) {
-    echo "Réponse du chatbot : " . $response['response'];
+if (isset($response['valiny'])) {
+    echo "Réponse du chatbot : " . htmlspecialchars($response['valiny']);
 } else {
     echo "Erreur lors de la communication avec le chatbot.";
 }

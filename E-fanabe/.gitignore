@@ -1,0 +1,18 @@
+# Environnements Python et caches
+chatbot/Boty/.venv/
+**/__pycache__/
+*.pyc
+
+# Logs et fichiers temporaires
+*.log
+.DS_Store
+
+# Uploads utilisateurs (garder les dossiers)
+templates/mpampianatra/uploads/rakitra/*
+!templates/mpampianatra/uploads/rakitra/.gitkeep
+templates/mpampianatra/uploads/devoir/*
+!templates/mpampianatra/uploads/devoir/.gitkeep
+templates/mpitantana/rakitra_sary/mpianatra/*
+!templates/mpitantana/rakitra_sary/mpianatra/.gitkeep
+templates/mpitantana/rakitra_sary/mpampianatra/*
+!templates/mpitantana/rakitra_sary/mpampianatra/.gitkeep

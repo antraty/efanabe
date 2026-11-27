@@ -1,13 +1,19 @@
 <?php
 session_start();
-$pdo = new PDO('mysql:host=localhost;dbname=e_fanabe;charset=utf8', 'root', '');
+require_once __DIR__ . '/../config/db.php';
 $hafatra = "";
+
+if (isset($_GET['created']) && $_GET['created'] === '1') {
+    $hafatra = '<div class="alert alert-success">Voasoratra soa aman-tsara ny mpitantana! Afaka miditra ianao izao.</div>';
+}
+
+$adminCount = (int) $pdo->query("SELECT COUNT(*) FROM admins")->fetchColumn();
 
 // Fikirakirana ny fangatahana fidirana
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $solonanarana = trim($_POST['solonanarana']);
-    $tenimiafina = $_POST['tenimiafina'];
-    $profil = $_POST['profil'];
+    $solonanarana = trim($_POST['solonanarana'] ?? '');
+    $tenimiafina = $_POST['tenimiafina'] ?? '';
+    $profil = $_POST['profil'] ?? '';
 
     if ($profil === "mpampianatra") {
         $stmt = $pdo->prepare("SELECT * FROM mpampianatra WHERE solonanarana = ?");
@@ -18,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['anarana'] = $user['anarana'];
             $_SESSION['solonanarana'] = $user['solonanarana'];
             $_SESSION['profil'] = 'mpampianatra';
-            $_SESSION['matiere'] = $user['matiere'];
-            session_write_close(); // <-- Ajout ici
+            $_SESSION['matiere'] = $user['taranja'] ?? '';
+            session_write_close();
             header("Location: mpampianatra/lohany_mpampianatra.php");
             exit;
         } else {
@@ -103,6 +109,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <button type="submit" class="btn tsindry-hiditra">Hiditra</button>
             </form>
+            <?php if ($adminCount === 0): ?>
+                <div class="alert alert-info py-2 px-3 small text-center mt-2 mb-0">
+                    Tsy mbola misy mpitantana. <a href="../fanoratana_mpitantana.php" class="alert-link">Mamorona kaonty voalohany</a>
+                </div>
+            <?php else: ?>
+                <div class="text-center mt-2">
+                    <a href="../fanoratana_mpitantana.php" class="text-muted small text-decoration-none opacity-75">Famoronana mpitantana</a>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </body>
