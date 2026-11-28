@@ -2,55 +2,55 @@
 require_once __DIR__ . '/../../config/auth.php';
 require_role('mpampianatra');
 require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../config/messaging.php';
 
-$prof_id  = $_SESSION['id'];
+$prof_id  = (int)$_SESSION['id'];
 $prof_nom = $_SESSION['anarana'] ?? 'Professeur';
 $taranja  = $_SESSION['taranja'] ?? $_SESSION['matiere'] ?? 'Taranja';
+
+$nb_unread = count_unread_messages($pdo, 'mpampianatra', $prof_id);
 
 // Vaovao récents pour mpampianatra
 $vaovao_list = [];
 try {
     $sv = $pdo->prepare("SELECT lohateny, votoaty, daty FROM vaovao
-        WHERE mpandray IN ('rehetra','mpampianatra') ORDER BY daty DESC LIMIT 5");
+        WHERE mpandray IN ('rehetra','mpampianatra') ORDER BY daty DESC, id DESC LIMIT 5");
     $sv->execute();
     $vaovao_list = $sv->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) {}
+} catch (Throwable $e) {}
 
-// Nombre de devoirs non notés (notes = NULL ou count devoirs_rendus non corrigés)
+// Devoirs rendus récents pour ce prof
 $nb_devoir = 0;
 try {
     $sd = $pdo->prepare("SELECT COUNT(*) FROM devoirs_rendus dr
-        JOIN devoirs d ON dr.devoir_id = d.id
-        WHERE d.mpampianatra_id = ? AND dr.naoty IS NULL");
+        JOIN devoirs d ON dr.id_devoir = d.id
+        WHERE d.id_prof = ? AND (dr.appreciation IS NULL OR dr.appreciation = '')");
     $sd->execute([$prof_id]);
     $nb_devoir = (int)$sd->fetchColumn();
-} catch (Exception $e) {}
+} catch (Throwable $e) {}
 
-// Fandaharana de ce jour
+// Fandaharana d'aujourd'hui ou à venir
 $fandaharana_ahy = [];
 try {
-    $days = ['Alahady','Alatsinainy','Talata','Alarobia','Alakamisy','Zoma','Asabotsy'];
-    $today = $days[(int)date('w')];
-    $sf = $pdo->prepare("SELECT f.*, k.anarana AS kilasy_anarana FROM fandaharana f
-        LEFT JOIN kilasy k ON f.kilasy_id = k.id
-        WHERE f.mpampianatra_id = ? AND f.andro = ?
-        ORDER BY f.ora_fiandohana");
-    $sf->execute([$prof_id, $today]);
+    $sf = $pdo->prepare("SELECT lohateny, karazana, daty, ora_manomboka, ora_mifarana, efitrano, kilasy
+        FROM fandaharana
+        WHERE daty >= CURDATE() AND (mpampianatra LIKE ? OR FIND_IN_SET(?, IFNULL(mpampianatra_ids,'')))
+        ORDER BY daty ASC, ora_manomboka ASC LIMIT 5");
+    $sf->execute(['%' . $prof_nom . '%', (string)$prof_id]);
     $fandaharana_ahy = $sf->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) {}
+} catch (Throwable $e) {}
 
-// Mes dernières notes saisies
+// Dernières notes saisies (table notes)
 $naoty_farany = [];
 try {
-    $sn = $pdo->prepare("SELECT n.naoty, n.daty, n.telovolana, m.anarana, m.fanampiny, d.lohateny
-        FROM naoty n
-        JOIN mpianatra m ON n.mpianatra_id = m.id
-        LEFT JOIN devoirs d ON n.devoir_id = d.id
-        WHERE n.mpampianatra_id = ?
-        ORDER BY n.daty DESC, n.id DESC LIMIT 5");
+    $sn = $pdo->prepare("SELECT n.note, n.date_note, n.telovolana, n.matiere, m.anarana, m.fanampiny
+        FROM notes n
+        JOIN mpianatra m ON n.id_mpianatra = m.id
+        WHERE n.id_prof = ?
+        ORDER BY n.date_note DESC, n.id DESC LIMIT 5");
     $sn->execute([$prof_id]);
     $naoty_farany = $sn->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) {}
+} catch (Throwable $e) {}
 ?>
 <!DOCTYPE html>
 <html lang="mg">
@@ -71,32 +71,41 @@ try {
         <div class="takelaka-fandraisana">
             <h2 class="mb-4"><i class="fas fa-chalkboard-teacher text-primary me-2"></i>Pejy fandraisana – Mpampianatra</h2>
 
-            <div class="alert alert-info mb-4">
-                <i class="fas fa-info-circle me-2"></i>
-                Miarahaba anao <strong><?= htmlspecialchars($prof_nom) ?></strong> !
-                Taranja: <b><?= htmlspecialchars($taranja) ?></b>
-                <?php if ($nb_devoir > 0): ?>
-                    &nbsp;|&nbsp;<span class="badge bg-warning text-dark"><?= $nb_devoir ?> devoir(s) tsy naoty mbola</span>
+            <div class="alert alert-info mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <i class="fas fa-info-circle me-2"></i>
+                    Miarahaba anao <strong><?= htmlspecialchars($prof_nom) ?></strong> !
+                    Taranja: <b><?= htmlspecialchars($taranja) ?></b>
+                    <?php if ($nb_devoir > 0): ?>
+                        &nbsp;|&nbsp;<span class="badge bg-warning text-dark"><?= $nb_devoir ?> devoir(s) mbola tsy voahitsy</span>
+                    <?php endif; ?>
+                </div>
+                <?php if ($nb_unread > 0): ?>
+                    <a href="hafatra.php" class="btn btn-sm btn-danger">
+                        <i class="fas fa-envelope me-1"></i> <?= $nb_unread ?> hafatra vaovao
+                    </a>
                 <?php endif; ?>
             </div>
 
             <div class="row g-3">
-                <!-- Fandaharana aujourd'hui -->
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm">
                         <div class="card-header bg-primary text-white">
-                            <i class="fas fa-calendar-day me-2"></i>Fandaharana androany
+                            <i class="fas fa-calendar-day me-2"></i>Fandaharana manaraka
                         </div>
                         <div class="card-body p-0">
                             <?php if (empty($fandaharana_ahy)): ?>
-                                <p class="text-muted text-center py-3 px-3">Tsy misy fandaharana androany.</p>
+                                <p class="text-muted text-center py-3 px-3">Tsy misy fandaharana manaraka.</p>
                             <?php else: ?>
                                 <ul class="list-group list-group-flush">
                                     <?php foreach ($fandaharana_ahy as $f): ?>
                                         <li class="list-group-item">
-                                            <i class="fas fa-clock text-primary me-1"></i>
-                                            <?= htmlspecialchars($f['ora_fiandohana']) ?> – <?= htmlspecialchars($f['ora_famaranana']) ?>
-                                            <br><small class="text-muted"><?= htmlspecialchars($f['kilasy_anarana'] ?? $f['kilasy_id'] ?? '') ?> | <?= htmlspecialchars($f['salle'] ?? '') ?></small>
+                                            <strong><?= htmlspecialchars($f['lohateny']) ?></strong>
+                                            <br><small class="text-muted">
+                                                <i class="fas fa-calendar me-1"></i><?= date('d/m', strtotime($f['daty'])) ?>
+                                                &bull; <?= htmlspecialchars(substr($f['ora_manomboka'],0,5)) ?>–<?= htmlspecialchars(substr($f['ora_mifarana'],0,5)) ?>
+                                                | <?= htmlspecialchars($f['kilasy'] ?? '') ?> (<?= htmlspecialchars($f['efitrano'] ?? '') ?>)
+                                            </small>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
@@ -108,7 +117,6 @@ try {
                     </div>
                 </div>
 
-                <!-- Vaovao -->
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm">
                         <div class="card-header bg-warning text-dark">
@@ -134,7 +142,6 @@ try {
                     </div>
                 </div>
 
-                <!-- Dernières notes saisies -->
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm">
                         <div class="card-header bg-success text-white">
@@ -142,13 +149,15 @@ try {
                         </div>
                         <div class="card-body p-0">
                             <?php if (empty($naoty_farany)): ?>
-                                <p class="text-muted text-center py-3 px-3">Tsy misy naoty mbola.</p>
+                                <p class="text-muted text-center py-3 px-3">Tsy mbola misy naoty.</p>
                             <?php else: ?>
                                 <ul class="list-group list-group-flush">
                                     <?php foreach ($naoty_farany as $n): ?>
-                                        <li class="list-group-item d-flex justify-content-between">
-                                            <span><?= htmlspecialchars($n['anarana'].' '.$n['fanampiny']) ?></span>
-                                            <span class="badge bg-primary"><?= htmlspecialchars($n['naoty']) ?>/20</span>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span><?= htmlspecialchars($n['anarana'].' '.$n['fanampiny']) ?>
+                                                <br><small class="text-muted"><?= htmlspecialchars($n['matiere']) ?></small>
+                                            </span>
+                                            <span class="badge bg-primary"><?= htmlspecialchars($n['note']) ?>/20</span>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
@@ -159,9 +168,8 @@ try {
                         </div>
                     </div>
                 </div>
-            </div><!-- /row -->
+            </div>
 
-            <!-- Raccourcis rapides -->
             <div class="row g-3 mt-2">
                 <div class="col-6 col-md-3">
                     <a href="naoty_omena.php" class="btn btn-outline-primary w-100 py-3">
@@ -169,8 +177,8 @@ try {
                     </a>
                 </div>
                 <div class="col-6 col-md-3">
-                    <a href="rendre_devoir.php" class="btn btn-outline-secondary w-100 py-3">
-                        <i class="fas fa-file-upload fa-lg d-block mb-1"></i> Devoirs
+                    <a href="hafatra.php" class="btn btn-outline-danger w-100 py-3">
+                        <i class="fas fa-comments fa-lg d-block mb-1"></i> Hafatra <?= $nb_unread > 0 ? "({$nb_unread})" : '' ?>
                     </a>
                 </div>
                 <div class="col-6 col-md-3">

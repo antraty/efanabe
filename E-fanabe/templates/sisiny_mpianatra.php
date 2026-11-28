@@ -45,6 +45,13 @@ $matieres = $stmt->fetchAll(PDO::FETCH_COLUMN);
             <?php endif; ?>
         </div>
         <a href="vao2.php"><i class="fas fa-newspaper"></i> Ireo vaovao samihafa</a>
+        <a href="hafatra.php"><i class="fas fa-comments"></i> Hafatra<?php
+            if (!empty($_SESSION['id'])) {
+                require_once __DIR__ . '/../config/messaging.php';
+                $nbMsg = count_unread_messages($pdo, 'mpianatra', (int)$_SESSION['id']);
+                if ($nbMsg > 0) echo " <span class='badge bg-danger ms-1'>{$nbMsg}</span>";
+            }
+        ?></a>
         <a href="../chatbot.php"><i class="fas fa-robot"></i> Boty Malagasy</a>
         <a href="profil.php"><i class="fas fa-id-card"></i> Profil ahy</a>
         <a href="../mivoaka.php"><i class="fas fa-sign-out"></i> Hivoaka</a>

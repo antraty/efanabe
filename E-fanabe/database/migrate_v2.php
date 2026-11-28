@@ -52,6 +52,24 @@ CREATE TABLE IF NOT EXISTS email_logs (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 )");
 
+$pdo->exec("
+CREATE TABLE IF NOT EXISTS hafatra (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    parent_id INT DEFAULT NULL,
+    sender_role ENUM('admin','mpampianatra','mpianatra') NOT NULL,
+    sender_id INT NOT NULL,
+    sender_name VARCHAR(150) NOT NULL,
+    recipient_role ENUM('admin','mpampianatra','mpianatra') NOT NULL,
+    recipient_id INT NOT NULL,
+    sujet VARCHAR(255) NOT NULL,
+    votoaty TEXT NOT NULL,
+    voavaky TINYINT(1) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_recipient (recipient_role, recipient_id, voavaky),
+    INDEX idx_sender (sender_role, sender_id),
+    INDEX idx_parent (parent_id)
+)");
+
 if (PHP_SAPI === 'cli') {
     echo "Migration v2 OK\n";
 }
