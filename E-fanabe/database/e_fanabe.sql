@@ -23,8 +23,11 @@ CREATE TABLE IF NOT EXISTS mpianatra (
     reny VARCHAR(100),
     finday_ray VARCHAR(20),
     finday_reny VARCHAR(20),
+    mailaka_ray VARCHAR(150) DEFAULT NULL,
+    mailaka_reny VARCHAR(150) DEFAULT NULL,
     adiresy VARCHAR(255),
     kilasy VARCHAR(50),
+    taom_pianarana VARCHAR(20) DEFAULT '2025-2026',
     solonanarana VARCHAR(50) NOT NULL UNIQUE,
     tenimiafina VARCHAR(255) NOT NULL,
     sary VARCHAR(255) DEFAULT NULL,
@@ -39,6 +42,7 @@ CREATE TABLE IF NOT EXISTS mpampianatra (
     daty_nahaterahana DATE NOT NULL,
     lahy_vavy ENUM('lahy','vavy') NOT NULL,
     finday VARCHAR(20),
+    mailaka VARCHAR(150) DEFAULT NULL,
     adiresy VARCHAR(255),
     diploma VARCHAR(100),
     taranja VARCHAR(100),
@@ -88,6 +92,9 @@ CREATE TABLE IF NOT EXISTS notes (
     matiere VARCHAR(100) NOT NULL,
     classe VARCHAR(50) NOT NULL,
     note DECIMAL(4,2) NOT NULL,
+    coefficient DECIMAL(3,1) DEFAULT 1.0,
+    telovolana TINYINT DEFAULT 1,
+    taom_pianarana VARCHAR(20) DEFAULT '2025-2026',
     date_note DATE,
     type_note VARCHAR(50),
     appreciation VARCHAR(100)
@@ -98,6 +105,7 @@ CREATE TABLE IF NOT EXISTS ecolage (
     id_mpianatra INT NOT NULL,
     volana VARCHAR(20),
     taona INT,
+    taom_pianarana VARCHAR(20) DEFAULT '2025-2026',
     vola DECIMAL(10,2),
     efa_voaloa TINYINT(1) DEFAULT 0,
     daty_voaloa DATE DEFAULT NULL
@@ -124,6 +132,7 @@ CREATE TABLE IF NOT EXISTS fandaharana (
     efitrano VARCHAR(50),
     mpampianatra VARCHAR(100),
     kilasy VARCHAR(50),
+    taom_pianarana VARCHAR(20) DEFAULT '2025-2026',
     fanamarihana VARCHAR(255),
     anarana_admin VARCHAR(100),
     mpampianatra_ids VARCHAR(255) DEFAULT NULL,
@@ -140,5 +149,22 @@ CREATE TABLE IF NOT EXISTS fahatarana_tsy_fahatongavana (
     daty DATE,
     karazana ENUM('Absence','Retard'),
     fanamarihana VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_role VARCHAR(30) NOT NULL,
+    user_name VARCHAR(100) NOT NULL,
+    action VARCHAR(100) NOT NULL,
+    details TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS email_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    destinataires TEXT NOT NULL,
+    sujet VARCHAR(255) NOT NULL,
+    statut VARCHAR(50) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

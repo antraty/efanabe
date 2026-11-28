@@ -28,6 +28,8 @@ if (!empty($classe)) {
 //Manampu naoty
 $info = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_naoty']) && !empty($classe)) {
+    $telovolana = max(1, min(3, (int) ($_POST['telovolana'] ?? 1)));
+    $coefficient = max(0.5, (float) ($_POST['coefficient'] ?? 1.0));
     if (!empty($_POST['note']) && is_array($_POST['note'])) {
         foreach($_POST['note'] as $id_mpianatra => $note) {
             $type_note = $_POST['type_note'][$id_mpianatra] ?? '';
@@ -35,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_naoty']) && !empt
             $date_note = $_POST['date_note'][$id_mpianatra] ?? date('Y-m-d');
             // Manamarina naoty
             if (is_numeric($note) && $note >= 0 && $note <= 20 && !empty($type_note)) {
-                $stmt = $pdo->prepare("INSERT INTO notes (id_prof, id_mpianatra, matiere, classe, note, date_note, type_note, appreciation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-                $stmt->execute([$id_prof, $id_mpianatra, $matiere, $classe, $note, $date_note, $type_note, $appreciation]);
+                $stmt = $pdo->prepare("INSERT INTO notes (id_prof, id_mpianatra, matiere, classe, note, coefficient, telovolana, date_note, type_note, appreciation) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                $stmt->execute([$id_prof, $id_mpianatra, $matiere, $classe, $note, $coefficient, $telovolana, $date_note, $type_note, $appreciation]);
             }
         }
         $info = "<div class='alert alert-success'>Naoty nampidirina!</div>";
@@ -84,6 +86,20 @@ if (!empty($classe)) {
     <?php if(!empty($classe) && count($eleves) > 0): ?>
     <form method="post" class="mb-4">
         <input type="hidden" name="add_naoty" value="1">
+        <div class="row g-2 mb-3">
+            <div class="col-auto">
+                <label class="form-label mb-0">Telovolana</label>
+                <select name="telovolana" class="form-select form-select-sm">
+                    <option value="1">Telovolana 1</option>
+                    <option value="2">Telovolana 2</option>
+                    <option value="3">Telovolana 3</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <label class="form-label mb-0">Coefficient</label>
+                <input type="number" name="coefficient" value="1" min="0.5" max="10" step="0.5" class="form-control form-control-sm" style="width:90px;">
+            </div>
+        </div>
         <table class="table table-bordered">
             <thead>
                 <tr>

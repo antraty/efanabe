@@ -40,19 +40,24 @@ include("../sisiny_mpitantana.php");
 
 <main class="votoaty" id="votoaty">
     <div class="container-fluid">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2><i class="fas fa-users me-2"></i>Lisitry ny Mpianatra</h2>
-            <form method="get" class="d-flex align-items-center" id="filtreForm">
-                <select class="form-select form-select-sm w-auto" name="kilasy" onchange="document.getElementById('filtreForm').submit()">
-                    <option value="">Toutes les classes</option>
-                    <?php foreach($kilasy_liste as $kilasy): ?>
-                        <option value="<?= htmlspecialchars($kilasy) ?>" <?= $kilasy_voafantina === $kilasy ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($kilasy) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </form>
-            <a href="fanoratana_mpianatra.php" class="btn btn-success"><i class="fas fa-plus"></i> Hanampy mpianatra</a>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <input type="search" id="searchMpianatra" class="form-control form-control-sm" placeholder="Hitady anarana..." style="width:180px;">
+                <form method="get" class="d-flex align-items-center" id="filtreForm">
+                    <select class="form-select form-select-sm w-auto" name="kilasy" onchange="document.getElementById('filtreForm').submit()">
+                        <option value="">Toutes les classes</option>
+                        <?php foreach($kilasy_liste as $kilasy): ?>
+                            <option value="<?= htmlspecialchars($kilasy) ?>" <?= $kilasy_voafantina === $kilasy ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($kilasy) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </form>
+                <a href="export_csv.php?type=mpianatra" class="btn btn-sm btn-outline-primary"><i class="fas fa-file-export"></i> CSV</a>
+                <a href="import_mpianatra.php" class="btn btn-sm btn-outline-secondary"><i class="fas fa-file-import"></i> Import</a>
+                <a href="fanoratana_mpianatra.php" class="btn btn-sm btn-success"><i class="fas fa-plus"></i> Hanampy</a>
+            </div>
         </div>
         <div class="card shadow-sm">
             <div class="card-body">
@@ -102,6 +107,7 @@ include("../sisiny_mpitantana.php");
                                     </a>
                                 </td>
                                 <td>
+                                    <a href="bulletin.php?id=<?= $mpianatra['id'] ?>" class="btn btn-sm btn-outline-success" title="Bulletin"><i class="fas fa-file-alt"></i></a>
                                     <a href="ovaina_mpianatra.php?id=<?= $mpianatra['id'] ?>" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
                                     <a href="fafana_mpianatra.php?id=<?= $mpianatra['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Tena hofafana ve?');"><i class="fas fa-trash"></i></a>
                                 </td>
@@ -120,5 +126,13 @@ include("../tongony.php");
 
 </body>
 <script src="../script.js"></script>
+<script>
+document.getElementById('searchMpianatra')?.addEventListener('input', function() {
+    var q = this.value.toLowerCase();
+    document.querySelectorAll('table tbody tr').forEach(function(tr) {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </html>

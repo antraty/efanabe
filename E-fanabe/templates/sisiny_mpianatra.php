@@ -29,6 +29,7 @@ $matieres = $stmt->fetchAll(PDO::FETCH_COLUMN);
     <div class="mt-3">
         <a href="lohany.php"><i class="fas fa-newspaper"></i> Pejy Fandraisana</a>
         <a href="naoty.php"><i class="fas fa-chart-line"></i> Ireo naoty</a>
+        <a href="bulletin.php"><i class="fas fa-file-alt"></i> Ny Bulletiko</a>
         <a href="fampiasana_miandry.php"><i class="fas fa-tasks"></i> Ireo fampiasana miandry</a>
         <a href="fandaharam_potoana.php"><i class="fas fa-calendar-alt"></i> Fandaharam-potoana</a>
         <a href="#" id="sokajy-fianarana">
