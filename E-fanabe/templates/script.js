@@ -1,21 +1,40 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Sidebar responsive
+    // Sidebar responsive avec overlay
     var hamburger = document.getElementById('tsindry-hamburger');
     var sidebar = document.getElementById('menu-ankavia');
+
+    // Créer l'overlay dynamiquement
+    var overlay = document.createElement('div');
+    overlay.className = 'sidebar-overlay';
+    document.body.appendChild(overlay);
+
+    function ouvrirSidebar() {
+        sidebar.classList.add('miseho');
+        overlay.classList.add('miseho');
+        document.body.style.overflow = 'hidden';
+    }
+    function fermerSidebar() {
+        sidebar.classList.remove('miseho');
+        overlay.classList.remove('miseho');
+        document.body.style.overflow = '';
+    }
+
     if (hamburger && sidebar) {
         hamburger.addEventListener('click', function(e) {
             e.stopPropagation();
-            sidebar.classList.toggle('miseho');
-        });
-        // Fermer le menu si on clique en dehors (mobile)
-        document.addEventListener('click', function(e){
-            if (
-                sidebar.classList.contains('miseho') &&
-                !sidebar.contains(e.target) &&
-                e.target !== hamburger
-            ) {
-                sidebar.classList.remove('miseho');
+            if (sidebar.classList.contains('miseho')) {
+                fermerSidebar();
+            } else {
+                ouvrirSidebar();
             }
+        });
+        // Fermer quand on clique sur l'overlay
+        overlay.addEventListener('click', fermerSidebar);
+        // Fermer quand on clique sur un lien du menu (mobile UX)
+        sidebar.querySelectorAll('a').forEach(function(lien) {
+            lien.addEventListener('click', function() {
+                if (window.innerWidth < 992) fermerSidebar();
+            });
         });
     }
 

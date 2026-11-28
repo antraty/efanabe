@@ -1,6 +1,13 @@
+/* =============================================
+   e-Fanabe — Feuille de style principale
+   Mobile-first + responsive sidebar
+   ============================================= */
+
 :root {
     --loko-fototra: #0E3C65;
     --loko-fototra-maivana: #1a5a92;
+    --sidebar-width: 260px;
+    --header-height: 60px;
 }
 
 html, body {
@@ -13,124 +20,187 @@ html, body {
 
 body {
     min-height: 100vh;
-    height: 100%;
     display: flex;
     flex-direction: column;
 }
 
-/* HEADER */
+/* ============ HEADER ============ */
 .lohany {
     background-color: var(--loko-fototra);
     color: white;
-    padding: 15px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 0 16px;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    width: 100vw;
     z-index: 1020;
 }
 
-/* SIDEBAR */
+.lohany .container-fluid {
+    width: 100%;
+}
+
+/* ============ SIDEBAR ============ */
 .menu-ankavia {
     background-color: white;
     position: fixed;
     left: 0;
-    top: 65px; /* Hauteur du header fixée */
-    width: 250px;
-    height: 70vh;
-    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-    z-index: 800;
+    top: var(--header-height);
+    width: var(--sidebar-width);
+    bottom: 0;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.08);
     overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 900;
+    transition: transform 0.3s ease;
+    -webkit-overflow-scrolling: touch;
 }
 
 .menu-ankavia a {
     color: #333;
-    padding: 10px 15px;
-    display: block;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
     border-left: 3px solid transparent;
-    transition: all 0.3s;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    white-space: nowrap;
 }
 
-.menu-ankavia a:hover {
-    background-color: #f0f0f0;
-    border-left: 3px solid var(--loko-fototra);
-}
-
-.menu-ankavia a i {
-    margin-right: 10px;
+.menu-ankavia a:hover,
+.menu-ankavia a.active {
+    background-color: #eef3f8;
+    border-left-color: var(--loko-fototra);
     color: var(--loko-fototra);
 }
 
-/* MAIN CONTENT */
+.menu-ankavia a i {
+    color: var(--loko-fototra);
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ============ MAIN CONTENT ============ */
 .votoaty {
     flex: 1 0 auto;
-    padding-top: 85px; /* laisser la place du header */
-    transition: margin 0.3s ease;
+    padding-top: calc(var(--header-height) + 20px);
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 20px;
     min-height: 1px;
     box-sizing: border-box;
+    transition: margin-left 0.3s ease;
 }
 
+/* ============ DESKTOP ============ */
 @media (min-width: 769px) {
     .menu-ankavia {
-        transform: none !important;
+        transform: translateX(0) !important;
     }
     .votoaty {
-        margin-left: 250px;
+        margin-left: var(--sidebar-width);
     }
     .tsindry-hamburger {
-        display: none;
+        display: none !important;
     }
 }
 
+/* ============ MOBILE ============ */
 @media (max-width: 768px) {
+    :root {
+        --sidebar-width: 280px;
+    }
+
     .menu-ankavia {
         transform: translateX(-100%);
-        width: 250px;
-        left: 0;
-        top: 65px;
-        bottom: 0;
-        height: auto;
+        z-index: 1010;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.2);
     }
     .menu-ankavia.miseho {
         transform: translateX(0);
     }
-    .votoaty {
-        margin-left: 0 !important;
+
+    /* Overlay sombre quand menu ouvert */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1005;
     }
-    .tsindry-hamburger {
+    .sidebar-overlay.miseho {
         display: block;
     }
+
+    .votoaty {
+        margin-left: 0 !important;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .tsindry-hamburger {
+        display: block !important;
+    }
+
+    /* Tables responsives sur mobile */
+    .table-responsive-sm {
+        font-size: 0.82rem;
+    }
+    .table-responsive-sm th,
+    .table-responsive-sm td {
+        padding: 6px 8px;
+    }
+
+    /* Cards empilées sur mobile */
+    .row > [class*="col-md"] {
+        margin-bottom: 12px;
+    }
+
+    /* Boutons pleine largeur sur petits écrans */
+    .btn-mobile-full {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    h2 { font-size: 1.25rem; }
+    h4 { font-size: 1rem; }
 }
 
-/* FOOTER toujours collé en bas si contenu court */
+/* ============ FOOTER ============ */
 .tongotra {
     background-color: var(--loko-fototra);
     color: white;
-    padding: 20px 0;
-    width: 100vw;
-    position: relative;
-    z-index: 10;
-    clear: both;
+    padding: 16px;
+    width: 100%;
     flex-shrink: 0;
     box-sizing: border-box;
 }
 
-/* Hamburger button */
+/* ============ HAMBURGER ============ */
 .tsindry-hamburger {
     background: none;
     border: none;
     color: white;
-    font-size: 24px;
+    font-size: 22px;
     cursor: pointer;
+    padding: 4px 8px;
     display: none;
-    margin-right: 10px;
+    margin-right: 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+.tsindry-hamburger:hover {
+    background: rgba(255,255,255,0.15);
 }
 
-/* Dropdown menu for learning categories */
+/* ============ DROPDOWN MATIÈRES ============ */
 .lisitra-sokajy {
     max-height: 0;
     overflow: hidden;
@@ -141,7 +211,7 @@ body {
     max-height: 500px;
 }
 
-/* Login form specifics */
+/* ============ LOGIN ============ */
 .tany-mainty {
     background-color: #f0f2f5;
     min-height: 100vh;
@@ -149,16 +219,18 @@ body {
 }
 .trano-fampidirana {
     background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    max-width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    padding: 24px;
+    max-width: 420px;
     margin: 0 auto;
 }
 .sary-famantarana {
     display: block;
     margin: 0 auto 20px;
-    max-width: 200px;
+    max-width: 180px;
+    max-height: 180px;
+    object-fit: contain;
 }
 .tandrokely {
     border-bottom: 1px solid #ddd;
@@ -166,13 +238,8 @@ body {
     padding-bottom: 10px;
     text-align: center;
 }
-.boky-fampidirana {
-    margin-bottom: 15px;
-}
-.boky-fampidirana label {
-    font-weight: 500;
-    margin-bottom: 5px;
-}
+.boky-fampidirana { margin-bottom: 15px; }
+.boky-fampidirana label { font-weight: 500; margin-bottom: 5px; }
 .boky-fampidirana select {
     width: 100%;
     padding: 10px;
@@ -188,24 +255,18 @@ body {
     width: 100%;
     border-radius: 5px;
     margin-bottom: 15px;
+    cursor: pointer;
 }
-.tsindry-hiditra:hover {
-    background-color: #166fe5;
-}
-.rohy-fisoratana {
-    color: #1877f2;
-    text-decoration: none;
-}
-.rohy-fisoratana:hover {
-    text-decoration: underline;
-}
+.tsindry-hiditra:hover { background-color: #166fe5; }
+.rohy-fisoratana { color: #1877f2; text-decoration: none; }
+.rohy-fisoratana:hover { text-decoration: underline; }
 
-/* Card, table, etc. */
+/* ============ CARDS & COMPOSANTS ============ */
 .takelaka-fandraisana, .card, .boite-vaovao, .boky-fanamarihana {
     background-color: white;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 20px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 .boky-fanamarihana {
     background-color: #f8f9fa;
@@ -223,34 +284,32 @@ body {
     color: var(--loko-fototra);
 }
 
-/* Style pour le logo dans le sidebar */
+/* ============ LOGO SIDEBAR ============ */
 .menu-ankavia .logo-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin-bottom: 10px;
-    margin-top: 10px;
+    padding: 16px 8px 8px;
 }
-
 .menu-ankavia .logo-img {
-    width: 80px;
-    height: 80px;
+    width: 72px;
+    height: 72px;
     object-fit: cover;
     border-radius: 50%;
     border: 3px solid var(--loko-fototra);
     background: white;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    margin-bottom: 10px;
-    transition: box-shadow 0.2s;
-}
-.menu-ankavia .logo-img:hover {
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 8px;
 }
 
 @media (max-width: 768px) {
-    .menu-ankavia .logo-img {
-        width: 55px;
-        height: 55px;
-    }
+    .menu-ankavia .logo-img { width: 54px; height: 54px; }
+}
+
+/* ============ IMPRESSION / PDF ============ */
+@media print {
+    .lohany, nav.menu-ankavia, .no-print, #efanabe-install-btn, .tongotra { display: none !important; }
+    .votoaty { margin-left: 0 !important; padding: 0 !important; }
+    .card { border: 1px solid #ccc !important; box-shadow: none !important; }
 }

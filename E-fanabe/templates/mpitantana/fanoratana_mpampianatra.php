@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $daty_nahaterahana = $_POST['daty_nahaterahana'];
     $lahy_vavy = $_POST['lahy_vavy'];
     $finday = htmlspecialchars($_POST['finday']);
+    $mailaka = trim($_POST['mailaka'] ?? '');
     $adiresy = htmlspecialchars($_POST['adiresy']);
     $diploma = htmlspecialchars($_POST['diploma']);
     $taranja = htmlspecialchars($_POST['taranja']);
@@ -44,10 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         // Insertion en base
         $fanoratra = $mpampifandray->prepare("INSERT INTO mpampianatra 
-            (anarana, fanampiny, cin, daty_nahaterahana, lahy_vavy, finday, adiresy, diploma, taranja, solonanarana, tenimiafina, sary) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            (anarana, fanampiny, cin, daty_nahaterahana, lahy_vavy, finday, mailaka, adiresy, diploma, taranja, solonanarana, tenimiafina, sary) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         $ok = $fanoratra->execute([
-            $anarana, $fanampiny, $cin, $daty_nahaterahana, $lahy_vavy, $finday, $adiresy, $diploma, $taranja, $solonanarana, $tenimiafina, $anarana_sary
+            $anarana, $fanampiny, $cin, $daty_nahaterahana, $lahy_vavy, $finday, $mailaka ?: null, $adiresy, $diploma, $taranja, $solonanarana, $tenimiafina, $anarana_sary
         ]);
         if ($ok) {
             $hafatra = '<div class="alert alert-success">Mpampianatra voasoratra soa aman-tsara !</div>';
@@ -75,7 +76,6 @@ include("../loha.php");
 <?php
 include("../sisiny_mpitantana.php");  
 ?>
-<main class="votoaty" id="votoaty">
 <main class="votoaty" id="votoaty">
     <div class="container">
         <h2><i class="fas fa-user-tie me-2"></i> Fisoratana anarana mpampianatra</h2>
@@ -106,7 +106,11 @@ include("../sisiny_mpitantana.php");
             </div>
             <div class="col-md-6">
                 <label class="form-label">Nomeraon-telefaonina</label>
-                <input type="text" class="form-control" name="finday">
+                <input type="tel" class="form-control" name="finday">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Mailaka (Email)</label>
+                <input type="email" class="form-control" name="mailaka" placeholder="exemple@email.mg">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Adiresy</label>

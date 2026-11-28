@@ -14,7 +14,9 @@
             <a href="fandaharam_potoana_mpampianatra.php"><i class="fas fa-calendar-alt"></i> Fandaharam-potoana</a>
             <a href="rakitra.php"><i class="fas fa-folder-open"></i> Rakitra & Cours</a>
             <a href="vaovao.php"><i class="fas fa-newspaper"></i> Vaovao</a>
-            <a href="http://127.0.0.1:8000/"><i class="fas fa-newspaper"></i> Boty Malagasy</a>
+            <a href="rendre_devoir.php"><i class="fas fa-file-upload"></i> Devoirs</a>
+            <a href="../chatbot.php"><i class="fas fa-robot"></i> Boty Malagasy</a>
+            <a href="profil.php"><i class="fas fa-id-card"></i> Profil ahy</a>
             <a href="../mivoaka.php"><i class="fas fa-sign-out"></i> Hivoaka</a>
         </div>
     </nav>

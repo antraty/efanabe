@@ -45,8 +45,8 @@ $matieres = $stmt->fetchAll(PDO::FETCH_COLUMN);
             <?php endif; ?>
         </div>
         <a href="vao2.php"><i class="fas fa-newspaper"></i> Ireo vaovao samihafa</a>
-        <a href="http://127.0.0.1:8000/"><i class="fas fa-newspaper"></i> Boty Malagasy</a>
-        <a href="/E-fanabe/templates/mpitantana/ecolage_mpianatra.php?id=<?= $_SESSION['id'] ?>"><i class="fas fa-money"></i>Saram-pianarana</a>
+        <a href="../chatbot.php"><i class="fas fa-robot"></i> Boty Malagasy</a>
+        <a href="profil.php"><i class="fas fa-id-card"></i> Profil ahy</a>
         <a href="../mivoaka.php"><i class="fas fa-sign-out"></i> Hivoaka</a>
     </div>
 </nav>

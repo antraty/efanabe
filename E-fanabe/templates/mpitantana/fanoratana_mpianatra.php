@@ -16,6 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $reny = htmlspecialchars($_POST['reny']);
     $finday_ray = htmlspecialchars($_POST['finday_ray']);
     $finday_reny = htmlspecialchars($_POST['finday_reny']);
+    $mailaka_ray = trim($_POST['mailaka_ray'] ?? '');
+    $mailaka_reny = trim($_POST['mailaka_reny'] ?? '');
     $adiresy = htmlspecialchars($_POST['adiresy']);
     $kilasy = htmlspecialchars($_POST['kilasy']);
     $solonanarana = htmlspecialchars($_POST['solonanarana']);
@@ -42,10 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hafatra = '<div class="alert alert-danger">Ce nom d\'utilisateur existe déjà.</div>';
     } else {
         $fanoratra = $mpampifandray->prepare("INSERT INTO mpianatra 
-            (anarana, fanampiny, daty_nahaterahana, lahy_vavy, ray, reny, finday_ray, finday_reny, adiresy, kilasy, solonanarana, tenimiafina, sary) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            (anarana, fanampiny, daty_nahaterahana, lahy_vavy, ray, reny, finday_ray, finday_reny, mailaka_ray, mailaka_reny, adiresy, kilasy, solonanarana, tenimiafina, sary) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         $ok = $fanoratra->execute([
-            $anarana, $fanampiny, $daty_nahaterahana, $lahy_vavy, $ray, $reny, $finday_ray, $finday_reny, $adiresy, $kilasy, $solonanarana, $tenimiafina, $anarana_sary
+            $anarana, $fanampiny, $daty_nahaterahana, $lahy_vavy, $ray, $reny, $finday_ray, $finday_reny, $mailaka_ray ?: null, $mailaka_reny ?: null, $adiresy, $kilasy, $solonanarana, $tenimiafina, $anarana_sary
         ]);
         if ($ok) {
             $hafatra = '<div class="alert alert-success">Mpianatra voasoratra soa aman-tsara !</div>';
@@ -73,7 +75,6 @@ include("../loha.php");
 <?php
 include("../sisiny_mpitantana.php");  
 ?>
-<main class="votoaty" id="votoaty">
 <main class="votoaty" id="votoaty">
     <div class="container">
         <h2><i class="fas fa-user-plus me-2"></i> Fisoratana anarana mpianatra</h2>
@@ -111,8 +112,16 @@ include("../sisiny_mpitantana.php");
                 <input type="tel" class="form-control" name="finday_ray">
             </div>
             <div class="col-md-6">
+                <label class="form-label">Mailaka ray (Email père)</label>
+                <input type="email" class="form-control" name="mailaka_ray" placeholder="pere@email.mg">
+            </div>
+            <div class="col-md-6">
                 <label class="form-label">Nomeraon-telefaonina reny</label>
                 <input type="tel" class="form-control" name="finday_reny">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Mailaka reny (Email mère)</label>
+                <input type="email" class="form-control" name="mailaka_reny" placeholder="mere@email.mg">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Adiresy</label>
