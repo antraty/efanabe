@@ -12,6 +12,7 @@ if (!$mpianatra) { echo "Mpianatra tsy hita."; exit; }
 
 $hafatra = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf();
     $anarana           = htmlspecialchars($_POST['anarana']);
     $fanampiny         = htmlspecialchars($_POST['fanampiny']);
     $daty_nahaterahana = $_POST['daty_nahaterahana'];
@@ -20,29 +21,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mailaka_ray       = trim($_POST['mailaka_ray'] ?? '');
     $mailaka_reny      = trim($_POST['mailaka_reny'] ?? '');
     $finday_ray        = htmlspecialchars($_POST['finday_ray'] ?? '');
+    $solonanarana      = trim($_POST['solonanarana'] ?? '');
+    $tenimiafina_vaovao= $_POST['tenimiafina_vaovao'] ?? '';
 
-    // Upload photo
-    $anarana_sary = $mpianatra['sary'] ?? null;
-    if (isset($_FILES['sary']) && $_FILES['sary']['error'] === UPLOAD_ERR_OK) {
-        $fanitarana = strtolower(pathinfo($_FILES['sary']['name'], PATHINFO_EXTENSION));
-        if (in_array($fanitarana, ['jpg','jpeg','png','gif','webp'])) {
-            if (!is_dir('rakitra_sary/mpianatra')) mkdir('rakitra_sary/mpianatra', 0777, true);
-            $anarana_sary = uniqid('mpianatra_').'.'.$fanitarana;
-            move_uploaded_file($_FILES['sary']['tmp_name'], 'rakitra_sary/mpianatra/'.$anarana_sary);
-        }
-    }
-
-    $stmt = $pdo->prepare("UPDATE mpianatra
-        SET anarana=?, fanampiny=?, daty_nahaterahana=?, lahy_vavy=?, kilasy=?,
-            mailaka_ray=?, mailaka_reny=?, finday_ray=?, sary=?
-        WHERE id=?");
-    $ok = $stmt->execute([$anarana, $fanampiny, $daty_nahaterahana, $lahy_vavy, $kilasy,
-        $mailaka_ray ?: null, $mailaka_reny ?: null, $finday_ray ?: null, $anarana_sary, $id]);
-    if ($ok) {
-        header('Location: lisitra_mpianatra.php?ok=1');
-        exit;
+    $chk = $pdo->prepare("SELECT id FROM mpianatra WHERE solonanarana = ? AND id != ?");
+    $chk->execute([$solonanarana, $id]);
+    if ($solonanarana === '' || $chk->fetch()) {
+        $hafatra = '<div class="alert alert-danger">Efa misy mampiasa io solon\'anarana io na foana.</div>';
     } else {
-        $hafatra = '<div class="alert alert-danger">Nisy olana tamin\'ny fanavaozana.</div>';
+        // Upload photo
+        $anarana_sary = $mpianatra['sary'] ?? null;
+        if (isset($_FILES['sary']) && $_FILES['sary']['error'] === UPLOAD_ERR_OK) {
+            $fanitarana = strtolower(pathinfo($_FILES['sary']['name'], PATHINFO_EXTENSION));
+            if (in_array($fanitarana, ['jpg','jpeg','png','gif','webp'])) {
+                if (!is_dir('rakitra_sary/mpianatra')) mkdir('rakitra_sary/mpianatra', 0777, true);
+                $anarana_sary = uniqid('mpianatra_').'.'.$fanitarana;
+                move_uploaded_file($_FILES['sary']['tmp_name'], 'rakitra_sary/mpianatra/'.$anarana_sary);
+            }
+        }
+
+        if ($tenimiafina_vaovao !== '') {
+            $hash = password_hash($tenimiafina_vaovao, PASSWORD_DEFAULT);
+            $stmt = $pdo->prepare("UPDATE mpianatra
+                SET anarana=?, fanampiny=?, daty_nahaterahana=?, lahy_vavy=?, kilasy=?,
+                    mailaka_ray=?, mailaka_reny=?, finday_ray=?, solonanarana=?, tenimiafina=?, sary=?
+                WHERE id=?");
+            $ok = $stmt->execute([$anarana, $fanampiny, $daty_nahaterahana, $lahy_vavy, $kilasy,
+                $mailaka_ray ?: null, $mailaka_reny ?: null, $finday_ray ?: null, $solonanarana, $hash, $anarana_sary, $id]);
+        } else {
+            $stmt = $pdo->prepare("UPDATE mpianatra
+                SET anarana=?, fanampiny=?, daty_nahaterahana=?, lahy_vavy=?, kilasy=?,
+                    mailaka_ray=?, mailaka_reny=?, finday_ray=?, solonanarana=?, sary=?
+                WHERE id=?");
+            $ok = $stmt->execute([$anarana, $fanampiny, $daty_nahaterahana, $lahy_vavy, $kilasy,
+                $mailaka_ray ?: null, $mailaka_reny ?: null, $finday_ray ?: null, $solonanarana, $anarana_sary, $id]);
+        }
+        if ($ok) {
+            header('Location: lisitra_mpianatra.php?ok=1');
+            exit;
+        } else {
+            $hafatra = '<div class="alert alert-danger">Nisy olana tamin\'ny fanavaozana.</div>';
+        }
     }
 }
 ?>
@@ -65,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h2 class="mb-4"><i class="fas fa-user-edit me-2"></i>Ovaina mpianatra</h2>
     <?php if ($hafatra) echo $hafatra; ?>
     <form class="row g-3" method="post" enctype="multipart/form-data">
+        <?= csrf_field() ?>
         <div class="col-md-6">
             <label class="form-label">Anarana</label>
             <input type="text" class="form-control" name="anarana" value="<?= htmlspecialchars($mpianatra['anarana']) ?>" required>
@@ -99,6 +119,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="col-md-6">
             <label class="form-label">Mailaka Reny (Email mère)</label>
             <input type="email" class="form-control" name="mailaka_reny" value="<?= htmlspecialchars($mpianatra['mailaka_reny'] ?? '') ?>" placeholder="reny@email.mg">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Solon'anarana (Username)</label>
+            <input type="text" class="form-control" name="solonanarana" value="<?= htmlspecialchars($mpianatra['solonanarana'] ?? '') ?>" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Tenimiafina vaovao <small class="text-muted">(avelao foana raha tsy ovaina)</small></label>
+            <input type="password" class="form-control" name="tenimiafina_vaovao" autocomplete="new-password" placeholder="••••••••">
         </div>
         <div class="col-md-6">
             <label class="form-label">Sary vaovao (optionnel)</label>
