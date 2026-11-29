@@ -31,7 +31,13 @@ if (isset($_SESSION['id']) && isset($_SESSION['profil'])) {
             </button>
             <h1 class="h4 mb-0">E-Fanabe</h1>
             <div class="d-flex align-items-center">
-                <span class="me-3">Tongasoa!</span>
+                <button type="button" id="efanabe-header-pwa-btn" class="btn btn-sm btn-outline-light me-2"
+                        onclick="window.efanabeInstallPWA && window.efanabeInstallPWA()"
+                        title="Hametraka ny fampiharana (PWA)"
+                        style="display:inline-flex;align-items:center;gap:5px;">
+                    <i class="fas fa-download"></i><span class="d-none d-sm-inline">App</span>
+                </button>
+                <span class="me-3 d-none d-sm-inline">Tongasoa!</span>
                 <img src="<?= $avatar ?>" alt="Sarin'ny mpampiasa" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
             </div>
         </div>

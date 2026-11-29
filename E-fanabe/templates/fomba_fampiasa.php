@@ -16,7 +16,7 @@
     <div class="card shadow-sm">
         <div class="card-body">
             <p>
-                Ireto fepetra ireto dia mihatra amin'ny olona rehetra miditra sy mampiasa ny sehatra fitsapana “EduPlateforme MG”. 
+                Ireto fepetra ireto dia mihatra amin'ny olona rehetra miditra sy mampiasa ny sehatra fitsapana “E-Fanabe”. 
                 Amin'ny fidirana sy fampiasana ity sehatra ity dia manaiky tsy misy fepetra ianao amin'ny voalaza eto ambany, na dia sehatra andrana aza io.
             </p>
             <h4>1. Tanjona amin'ny sehatra</h4>
