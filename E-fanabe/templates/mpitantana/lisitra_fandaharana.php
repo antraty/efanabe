@@ -2,8 +2,69 @@
 require_once __DIR__ . '/../../config/auth.php';
 require_role('admin');
 require_once __DIR__ . '/../../config/db.php';
-// Connexion
-$fanontaniana = $pdo->query("SELECT * FROM fandaharana ORDER BY daty DESC, ora_manomboka");
+require_once __DIR__ . '/../../config/sekoly.php';
+
+$taom_courant = get_taom_pianarana($pdo);
+$taom = $_GET['taom_pianarana'] ?? $taom_courant;
+$kilasy_filtre = $_GET['kilasy'] ?? '';
+$prof_filtre = $_GET['mpampianatra_id'] ?? '';
+
+$classes_dispo = $pdo->query("SELECT DISTINCT kilasy FROM fandaharana WHERE kilasy IS NOT NULL AND kilasy != '' ORDER BY kilasy")->fetchAll(PDO::FETCH_COLUMN);
+$profs_dispo = $pdo->query("SELECT id, anarana, fanampiny FROM mpampianatra ORDER BY anarana")->fetchAll(PDO::FETCH_ASSOC);
+
+$where = ["(taom_pianarana = ? OR taom_pianarana IS NULL OR taom_pianarana = '')"];
+$params = [$taom];
+if ($kilasy_filtre !== '') {
+    $where[] = "kilasy = ?";
+    $params[] = $kilasy_filtre;
+}
+if ($prof_filtre !== '') {
+    $where[] = "FIND_IN_SET(?, IFNULL(mpampianatra_ids,''))";
+    $params[] = $prof_filtre;
+}
+
+$stmt = $pdo->prepare("SELECT * FROM fandaharana WHERE " . implode(' AND ', $where) . " ORDER BY daty ASC, ora_manomboka ASC");
+$stmt->execute($params);
+$agenda_events = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$agenda_role = 'admin';
+$agenda_title = 'Fandaharam-potoana (Admin)';
+$agenda_add_url = 'fampidirana_fandaharana.php';
+
+ob_start();
+?>
+<form method="get" class="row g-2 mb-3 align-items-end">
+    <div class="col-auto">
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-calendar me-1"></i>Taom-pianarana</label>
+        <?= select_taom_pianarana('taom_pianarana', $taom, 'form-select form-select-sm') ?>
+    </div>
+    <div class="col-auto">
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-users me-1"></i>Kilasy</label>
+        <select name="kilasy" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">Kilasy rehetra</option>
+            <?php foreach ($classes_dispo as $c): ?>
+                <option value="<?= htmlspecialchars($c) ?>" <?= $kilasy_filtre === $c ? 'selected' : '' ?>><?= htmlspecialchars($c) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-chalkboard-teacher me-1"></i>Mpampianatra</label>
+        <select name="mpampianatra_id" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">Mpampianatra rehetra</option>
+            <?php foreach ($profs_dispo as $p): ?>
+                <option value="<?= $p['id'] ?>" <?= (string)$prof_filtre === (string)$p['id'] ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($p['anarana'] . ' ' . $p['fanampiny']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-filter me-1"></i>Hamafio</button>
+        <a href="lisitra_fandaharana.php" class="btn btn-sm btn-outline-secondary ms-1">Reset</a>
+    </div>
+</form>
+<?php
+$agenda_filters_html = ob_get_clean();
 ?>
 <!DOCTYPE html>
 <html lang="mg">
@@ -13,64 +74,17 @@ $fanontaniana = $pdo->query("SELECT * FROM fandaharana ORDER BY daty DESC, ora_m
     <title>Lisitra fandaharam-potoana</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css">
     <?php include __DIR__ . '/../pwa_head.php'; ?>
 </head>
 <body class="tany-fototra">
-     <?php
-include("../loha.php");  
-?>
-<?php
-include("../sisiny_mpitantana.php");  
-?>
+<?php include("../loha.php"); ?>
+<?php include("../sisiny_mpitantana.php"); ?>
 <main class="votoaty" id="votoaty">
-<div class="container py-4">
-    <h2><i class="fas fa-calendar-alt me-2"></i> Lisitry ny fandaharam-potoana rehetra</h2>
-    <a href="fampidirana_fandaharana.php" class="btn btn-success mb-3"><i class="fas fa-plus"></i> Hanampy vaovao</a>
-    <div class="table-responsive">
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th>Lohateny</th>
-                    <th>Karazana</th>
-                    <th>Daty</th>
-                    <th>Ora</th>
-                    <th>Mpampianatra</th>
-                    <th>Kilasy</th>
-                    <th>Efitrano</th>
-                    <th>Fanamarihana</th>
-                    <th>Admin</th>
-                    <th>Hetsika</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php while($f = $fanontaniana->fetch(PDO::FETCH_ASSOC)): ?>
-                <tr>
-                    <td><?= htmlspecialchars($f['lohateny']) ?></td>
-                    <td><?= htmlspecialchars($f['karazana']) ?></td>
-                    <td><?= htmlspecialchars($f['daty']) ?></td>
-                    <td><?= htmlspecialchars($f['ora_manomboka']) ?> - <?= htmlspecialchars($f['ora_mifarana']) ?></td>
-                    <td><?= htmlspecialchars($f['mpampianatra']) ?></td>
-                    <td><?= htmlspecialchars($f['kilasy']) ?></td>
-                    <td><?= htmlspecialchars($f['efitrano']) ?></td>
-                    <td><?= htmlspecialchars($f['fanamarihana']) ?></td>
-                    <td><?= htmlspecialchars($f['anarana_admin']) ?></td>
-                    <td>
-                        <a href="ovaina_fandaharana.php?id=<?= $f['id'] ?>" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
-                        <a href="fafana_fandaharana.php?id=<?= $f['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hofafana ve?');"><i class="fas fa-trash"></i></a>
-                    </td>
-                </tr>
-                <?php endwhile; ?>
-            </tbody>
-        </table>
-    </div>
-</div>
+    <?php include __DIR__ . '/../agenda_shared.php'; ?>
 </main>
-<?php
-include("../tongony.php");  
-?>
-
-</body>
+<?php include("../tongony.php"); ?>
 <script src="../script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

@@ -2,17 +2,61 @@
 require_once __DIR__ . '/../../config/auth.php';
 require_role('mpampianatra');
 require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../config/sekoly.php';
+
 if (!isset($_SESSION['id']) || $_SESSION['profil'] !== 'mpampianatra') {
     header('Location: ../fidirana.php');
     exit;
 }
-$id_mpampianatra = $_SESSION['id'];
 
-// Ireo fandaharana an'ny mpampianatra
-// Mampiasa FIND_IN_SET satria mpampianatra maro no mety ho ao amin'ny fandaharana iray
-$stmt = $pdo->prepare("SELECT * FROM fandaharana WHERE FIND_IN_SET(?, mpampianatra_ids) ORDER BY daty, ora_manomboka");
-$stmt->execute([$id_mpampianatra]);
-$fandaharana = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$id_mpampianatra = (int)$_SESSION['id'];
+$taom_courant = get_taom_pianarana($pdo);
+$taom = $_GET['taom_pianarana'] ?? $taom_courant;
+$kilasy_filtre = $_GET['kilasy'] ?? '';
+
+// Classes disponibles pour ce prof
+$stmtK = $pdo->prepare("SELECT DISTINCT kilasy FROM fandaharana WHERE FIND_IN_SET(?, IFNULL(mpampianatra_ids,'')) AND kilasy IS NOT NULL AND kilasy != '' ORDER BY kilasy");
+$stmtK->execute([$id_mpampianatra]);
+$classes_prof = $stmtK->fetchAll(PDO::FETCH_COLUMN);
+
+$where = ["FIND_IN_SET(?, IFNULL(mpampianatra_ids,''))", "(taom_pianarana = ? OR taom_pianarana IS NULL OR taom_pianarana = '')"];
+$params = [$id_mpampianatra, $taom];
+if ($kilasy_filtre !== '') {
+    $where[] = "kilasy = ?";
+    $params[] = $kilasy_filtre;
+}
+
+$stmt = $pdo->prepare("SELECT * FROM fandaharana WHERE " . implode(' AND ', $where) . " ORDER BY daty, ora_manomboka");
+$stmt->execute($params);
+$agenda_events = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$agenda_role = 'mpampianatra';
+$agenda_title = 'Fandaharam-potoana (Mpampianatra)';
+
+ob_start();
+?>
+<form method="get" class="row g-2 mb-3 align-items-end">
+    <div class="col-auto">
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-calendar me-1"></i>Taom-pianarana</label>
+        <?= select_taom_pianarana('taom_pianarana', $taom, 'form-select form-select-sm') ?>
+    </div>
+    <?php if (!empty($classes_prof)): ?>
+    <div class="col-auto">
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-users me-1"></i>Kilasy</label>
+        <select name="kilasy" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">Kilasy rehetra</option>
+            <?php foreach ($classes_prof as $c): ?>
+                <option value="<?= htmlspecialchars($c) ?>" <?= $kilasy_filtre === $c ? 'selected' : '' ?>><?= htmlspecialchars($c) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <?php endif; ?>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-filter me-1"></i>Hamafio</button>
+    </div>
+</form>
+<?php
+$agenda_filters_html = ob_get_clean();
 ?>
 <!DOCTYPE html>
 <html lang="mg">
@@ -22,64 +66,17 @@ $fandaharana = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Fandaharam-potoana Professeur</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css">
     <?php include __DIR__ . '/../pwa_head.php'; ?>
 </head>
-<php >
 <body class="tany-fototra">
-    <?php
-include("../loha.php");  
-?>
-<?php
-include("../sisiny_mpampianatra.php");  
-?>
+<?php include("../loha.php"); ?>
+<?php include("../sisiny_mpampianatra.php"); ?>
 <main class="votoaty" id="votoaty">
-<div class="container py-4">
-    <h2><i class="fas fa-calendar-alt me-2"></i> Fandaharam-potoana (Mpampianatra)</h2>
-    <div class="card shadow-sm mt-4">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Daty</th>
-                            <th>Ora</th>
-                            <th>Lohateny</th>
-                            <th>Kilasy</th>
-                            <th>Efitrano</th>
-                            <th>Karazana</th>
-                            <th>Fanamarihana</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach($fandaharana as $f): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($f['daty']) ?></td>
-                            <td><?= htmlspecialchars($f['ora_manomboka']) ?> - <?= htmlspecialchars($f['ora_mifarana']) ?></td>
-                            <td><?= htmlspecialchars($f['lohateny']) ?></td>
-                            <td><?= htmlspecialchars($f['kilasy']) ?></td>
-                            <td><?= htmlspecialchars($f['efitrano']) ?></td>
-                            <td><?= htmlspecialchars($f['karazana']) ?></td>
-                            <td><?= htmlspecialchars($f['fanamarihana']) ?></td>
-                        </tr>
-                        <?php endforeach; ?>
-                        <?php if (empty($fandaharana)): ?>
-                        <tr><td colspan="7" class="text-center">Tsy misy fandaharana amin'izao fotoana izao.</td></tr>
-                        <?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-                       
+    <?php include __DIR__ . '/../agenda_shared.php'; ?>
 </main>
-
-<?php
-include("../tongony.php");  
-?>
-</body>
-
+<?php include("../tongony.php"); ?>
 <script src="../script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
