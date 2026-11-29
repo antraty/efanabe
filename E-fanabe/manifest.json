@@ -6,15 +6,30 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f0f2f5",
-  "theme_color": "#1877f2",
+  "background_color": "#0E3C65",
+  "theme_color": "#0E3C65",
   "lang": "mg",
+  "categories": ["education"],
   "icons": [
     {
       "src": "/logo.png",
-      "sizes": "1024x1024",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Fidirana",
+      "url": "/templates/fidirana.php",
+      "description": "Se connecter"
     }
   ]
 }

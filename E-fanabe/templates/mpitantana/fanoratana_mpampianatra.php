@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      <link rel="stylesheet" href="../style.css">
     <?php include __DIR__ . '/../pwa_head.php'; ?>
 </head>
-<body>
+<body class="tany-fototra">
      <?php
 include("../loha.php");  
 ?>

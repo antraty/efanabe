@@ -15,6 +15,7 @@ $bulletin = $selectedId > 0 ? build_student_bulletin($pdo, $selectedId, $trimest
 <html lang="mg">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bulletin naoty - Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -28,7 +29,7 @@ $bulletin = $selectedId > 0 ? build_student_bulletin($pdo, $selectedId, $trimest
         }
     </style>
 </head>
-<body>
+<body class="tany-fototra">
 <?php include __DIR__ . '/../loha.php'; ?>
 <?php include __DIR__ . '/../sisiny_mpitantana.php'; ?>
 <main class="votoaty" id="votoaty">

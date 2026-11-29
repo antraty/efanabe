@@ -52,8 +52,7 @@ include("../loha.php");
 include("../sisiny_mpitantana.php");  
 ?>
 <main class="votoaty" id="votoaty">
-<body class="bg-light">
-<div class="container py-5">
+<div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-md-7 col-lg-6">
             <div class="card shadow-sm">

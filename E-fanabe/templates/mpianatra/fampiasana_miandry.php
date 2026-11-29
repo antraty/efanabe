@@ -44,13 +44,14 @@ usort($fampiasana, function($a, $b) {
 <html lang="mg">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fampiasana/Devoirs & Leçons miandry (toutes matières)</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
     <?php include __DIR__ . '/../pwa_head.php'; ?>
 </head>
-<body>
+<body class="tany-fototra">
 <?php include("../loha.php"); include("../sisiny_mpianatra.php"); ?>
 <main class="votoaty" id="votoaty">
 <div class="container py-4">
@@ -113,6 +114,7 @@ usort($fampiasana, function($a, $b) {
 </div>
 </main>
 <?php include("../tongony.php"); ?>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 <script src="../script.js"></script>
 </html>
