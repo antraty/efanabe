@@ -8,11 +8,11 @@ $id_persona = $_GET['id_persona'] ?? 0;
 $info = null;
 
 if ($sokajy === 'mpianatra') {
-    $stmt = $mpampifandray->prepare("SELECT * FROM mpianatra WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT * FROM mpianatra WHERE id = ?");
     $stmt->execute([$id_persona]);
     $info = $stmt->fetch(PDO::FETCH_ASSOC);
 } elseif ($sokajy === 'mpampianatra') {
-    $stmt = $mpampifandray->prepare("SELECT * FROM mpampianatra WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT * FROM mpampianatra WHERE id = ?");
     $stmt->execute([$id_persona]);
     $info = $stmt->fetch(PDO::FETCH_ASSOC);
 }
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $anarana = $info['anarana'];
     $fanampiny = $info['fanampiny'] ?? '';
     $kilasy = $info['kilasy'] ?? '';
-    $stmt = $mpampifandray->prepare(
+    $stmt = $pdo->prepare(
         "INSERT INTO fahatarana_tsy_fahatongavana (sokajy, id_persona, anarana, fanampiny, kilasy, daty, karazana, fanamarihana)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
     );

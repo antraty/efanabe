@@ -6,7 +6,23 @@ require_once __DIR__ . '/../../config/messaging.php';
 
 $prof_id  = (int)$_SESSION['id'];
 $prof_nom = $_SESSION['anarana'] ?? 'Professeur';
-$taranja  = $_SESSION['taranja'] ?? $_SESSION['matiere'] ?? 'Taranja';
+// Charger les multi-matières si pas encore en session
+if (empty($_SESSION['tarianja_rehetra'])) {
+    require_once __DIR__ . '/../../config/sekoly.php';
+    $tarianja_rehetra = get_taranja_mpampianatra($pdo, $prof_id);
+    if (empty($tarianja_rehetra)) {
+        $stmtTmp = $pdo->prepare("SELECT taranja FROM mpampianatra WHERE id=?");
+        $stmtTmp->execute([$prof_id]);
+        $t_tmp = $stmtTmp->fetchColumn();
+        $tarianja_rehetra = $t_tmp ? [$t_tmp] : [];
+    }
+    $_SESSION['tarianja_rehetra'] = $tarianja_rehetra;
+    if (empty($_SESSION['matiere']) && !empty($tarianja_rehetra)) {
+        $_SESSION['matiere'] = $tarianja_rehetra[0];
+    }
+}
+$taranja  = $_SESSION['matiere'] ?? ($_SESSION['tarianja_rehetra'][0] ?? 'Taranja');
+$tarianja_rehetra = $_SESSION['tarianja_rehetra'] ?? [$taranja];
 
 $nb_unread = count_unread_messages($pdo, 'mpampianatra', $prof_id);
 
@@ -75,7 +91,10 @@ try {
                 <div>
                     <i class="fas fa-info-circle me-2"></i>
                     Miarahaba anao <strong><?= htmlspecialchars($prof_nom) ?></strong> !
-                    Taranja: <b><?= htmlspecialchars($taranja) ?></b>
+                    Taranja:
+                    <?php foreach ($tarianja_rehetra as $t): ?>
+                        <span class="badge bg-primary"><?= htmlspecialchars($t) ?></span>
+                    <?php endforeach; ?>
                     <?php if ($nb_devoir > 0): ?>
                         &nbsp;|&nbsp;<span class="badge bg-warning text-dark"><?= $nb_devoir ?> devoir(s) mbola tsy voahitsy</span>
                     <?php endif; ?>

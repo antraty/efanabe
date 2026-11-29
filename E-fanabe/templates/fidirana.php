@@ -24,7 +24,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['anarana'] = $user['anarana'];
             $_SESSION['solonanarana'] = $user['solonanarana'];
             $_SESSION['profil'] = 'mpampianatra';
-            $_SESSION['matiere'] = $user['taranja'] ?? '';
+            // Charger toutes les matières du prof depuis mpampianatra_taranja
+            $stmtT = $pdo->prepare("SELECT taranja FROM mpampianatra_taranja WHERE mpampianatra_id=? ORDER BY taranja");
+            $stmtT->execute([$user['id']]);
+            $tarianja_rehetra = $stmtT->fetchAll(PDO::FETCH_COLUMN);
+            // Fallback : si la nouvelle table est vide, utiliser l'ancien champ
+            if (empty($tarianja_rehetra) && !empty($user['taranja'])) {
+                $tarianja_rehetra = [$user['taranja']];
+            }
+            $_SESSION['tarianja_rehetra'] = $tarianja_rehetra;
+            $_SESSION['matiere'] = $tarianja_rehetra[0] ?? ($user['taranja'] ?? '');
             session_write_close();
             header("Location: mpampianatra/lohany_mpampianatra.php");
             exit;

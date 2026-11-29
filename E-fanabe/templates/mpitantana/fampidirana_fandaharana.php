@@ -4,7 +4,7 @@ require_role('admin');
 require_once __DIR__ . '/../../config/db.php';
 
 // Récupérer tous les mpampianatra
-$mpampianatra_liste = $mpampifandray->query("SELECT id, anarana, fanampiny FROM mpampianatra ORDER BY anarana")->fetchAll(PDO::FETCH_ASSOC);
+$mpampianatra_liste = $pdo->query("SELECT id, anarana, fanampiny FROM mpampianatra ORDER BY anarana")->fetchAll(PDO::FETCH_ASSOC);
 
 $anarana_admin = $_SESSION['anarana'] ?? 'AdminDemo';
 $hafatra = "";
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mpampianatra_ids = isset($_POST['mpampianatra_ids']) ? $_POST['mpampianatra_ids'] : [];
     $mpampianatra_ids_str = implode(',', $mpampianatra_ids);
 
-    $stmt = $mpampifandray->prepare("INSERT INTO fandaharana (lohateny, karazana, daty, ora_manomboka, ora_mifarana, efitrano, kilasy, fanamarihana, anarana_admin, mpampianatra_ids)
+    $stmt = $pdo->prepare("INSERT INTO fandaharana (lohateny, karazana, daty, ora_manomboka, ora_mifarana, efitrano, kilasy, fanamarihana, anarana_admin, mpampianatra_ids)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $stmt->execute([$lohateny, $karazana, $daty, $ora_manomboka, $ora_mifarana, $efitrano, $kilasy, $fanamarihana, $anarana_admin, $mpampianatra_ids_str]);
     $hafatra = '<div class="alert alert-success">Agenda voatahiry soa aman-tsara !</div>';

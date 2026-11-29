@@ -8,7 +8,7 @@ if (!isset($_SESSION['id']) || $_SESSION['profil'] !== 'mpianatra') {
 }
 $kilasy = $_SESSION['kilasy'];
 
-$stmt = $mpampifandray->prepare("SELECT * FROM fandaharana WHERE kilasy = ? ORDER BY daty, ora_manomboka");
+$stmt = $pdo->prepare("SELECT * FROM fandaharana WHERE kilasy = ? ORDER BY daty, ora_manomboka");
 $stmt->execute([$kilasy]);
 $fandaharana = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -60,7 +60,7 @@ include("../sisiny_mpianatra.php");  // inclut le contenu du fichier header.php 
                                 if (!empty($f['mpampianatra_ids'])) {
                                     $ids = explode(',', $f['mpampianatra_ids']);
                                     $placeholders = implode(',', array_fill(0, count($ids), '?'));
-                                    $stmt2 = $mpampifandray->prepare("SELECT anarana, fanampiny FROM mpampianatra WHERE id IN ($placeholders)");
+                                    $stmt2 = $pdo->prepare("SELECT anarana, fanampiny FROM mpampianatra WHERE id IN ($placeholders)");
                                     $stmt2->execute($ids);
                                     $noms = [];
                                     while ($mp = $stmt2->fetch(PDO::FETCH_ASSOC)) {

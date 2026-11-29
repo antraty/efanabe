@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../config/auth.php';
 require_role('admin');
 require_once __DIR__ . '/../../config/db.php';
 // Connexion
-$fanontaniana = $mpampifandray->query("SELECT * FROM fandaharana ORDER BY daty DESC, ora_manomboka");
+$fanontaniana = $pdo->query("SELECT * FROM fandaharana ORDER BY daty DESC, ora_manomboka");
 ?>
 <!DOCTYPE html>
 <html lang="mg">

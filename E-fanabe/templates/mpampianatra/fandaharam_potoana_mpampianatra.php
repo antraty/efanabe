@@ -10,7 +10,7 @@ $id_mpampianatra = $_SESSION['id'];
 
 // Ireo fandaharana an'ny mpampianatra
 // Mampiasa FIND_IN_SET satria mpampianatra maro no mety ho ao amin'ny fandaharana iray
-$stmt = $mpampifandray->prepare("SELECT * FROM fandaharana WHERE FIND_IN_SET(?, mpampianatra_ids) ORDER BY daty, ora_manomboka");
+$stmt = $pdo->prepare("SELECT * FROM fandaharana WHERE FIND_IN_SET(?, mpampianatra_ids) ORDER BY daty, ora_manomboka");
 $stmt->execute([$id_mpampianatra]);
 $fandaharana = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>

@@ -30,6 +30,7 @@
         ?></a>
         <a href="fahatarana_tsy_fahatongavana.php"><i class="fas fa-user-clock"></i> Fahatarana sy tsy fahantongavana</a>
         <a href="historique.php"><i class="fas fa-history"></i> Tantaran'ny hetsika</a>
+        <a href="config_sekoly.php"><i class="fas fa-cog"></i> Fitanterana sekoly (taom-pianarana)</a>
         <a href="../mivoaka.php"><i class="fas fa-sign-out-alt"></i> Hivoaka</a>
     </div>
 </nav>

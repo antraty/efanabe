@@ -2,7 +2,9 @@
 require_once __DIR__ . '/../../config/auth.php';
 require_role('admin');
 require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../config/sekoly.php';
 $admin = $_SESSION['anarana'] ?? 'Admin';
+$taom_courant = get_taom_pianarana($pdo);
 ?>
 <!DOCTYPE html>
 <html lang="mg">
@@ -29,6 +31,12 @@ include("../sisiny_mpitantana.php");
             <h2 class="mb-4"><i class="fas fa-chalkboard text-primary me-2"></i>Pejy fandraisana (Admin)</h2>
             <div class="alert alert-info mb-4">
                 <i class="fas fa-info-circle me-2"></i> Eto no itantanana ny mpampiasa, mpianatra, mpampianatra, fandaharam-potoana sy vaovao rehetra.
+                <span class="ms-3 badge bg-primary fs-6">
+                    <i class="fas fa-calendar me-1"></i>Taom-pianarana ankehitriny : <?= htmlspecialchars($taom_courant) ?>
+                </span>
+                <a href="config_sekoly.php" class="btn btn-sm btn-outline-light ms-2">
+                    <i class="fas fa-cog me-1"></i>Ovàna
+                </a>
             </div>
             <div class="row">
                 <div class="col-md-6">

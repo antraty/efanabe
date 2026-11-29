@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../config/auth.php';
 require_role('admin');
 require_once __DIR__ . '/../../config/db.php';
 $id = $_GET['id'] ?? 0;
-$stmt = $mpampifandray->prepare("SELECT * FROM fandaharana WHERE id=?");
+$stmt = $pdo->prepare("SELECT * FROM fandaharana WHERE id=?");
 $stmt->execute([$id]);
 $f = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $kilasy = $_POST['kilasy'];
     $fanamarihana = $_POST['fanamarihana'];
     $anarana_admin = $_SESSION['anarana'] ?? 'AdminDemo';
-    $stmt2 = $mpampifandray->prepare("UPDATE fandaharana SET lohateny=?, karazana=?, daty=?, ora_manomboka=?, ora_mifarana=?, efitrano=?, mpampianatra=?, kilasy=?, fanamarihana=?, anarana_admin=? WHERE id=?");
+    $stmt2 = $pdo->prepare("UPDATE fandaharana SET lohateny=?, karazana=?, daty=?, ora_manomboka=?, ora_mifarana=?, efitrano=?, mpampianatra=?, kilasy=?, fanamarihana=?, anarana_admin=? WHERE id=?");
     $stmt2->execute([$lohateny, $karazana, $daty, $ora_manomboka, $ora_mifarana, $efitrano, $mpampianatra, $kilasy, $fanamarihana, $anarana_admin, $id]);
     header('Location: lisitra_fandaharana.php');
     exit;
