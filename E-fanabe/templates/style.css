@@ -113,7 +113,7 @@ body {
     }
     .tongotra {
         margin-left: var(--sidebar-width);
-        width: calc(100% - var(--sidebar-width));
+        width: auto;
     }
     .tsindry-hamburger {
         display: none !important;
@@ -191,7 +191,7 @@ body {
     background-color: var(--loko-fototra);
     color: white;
     padding: 16px;
-    width: 100%;
+    width: auto;
     flex-shrink: 0;
     box-sizing: border-box;
 }
