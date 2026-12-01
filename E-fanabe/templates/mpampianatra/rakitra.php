@@ -5,23 +5,36 @@ require_once __DIR__ . '/../../config/db.php';
 
 if (!isset($_SESSION['profil']) || $_SESSION['profil'] !== 'mpampianatra') { header('Location: ../fidirana.php'); exit; }
 
-$id_prof = $_SESSION['id'] ?? '';
+$id_prof = (int)($_SESSION['id'] ?? 0);
 
+require_once __DIR__ . '/../../config/sekoly.php';
 
 $stmt = $pdo->query("SELECT DISTINCT kilasy FROM mpianatra ORDER BY kilasy");
 $classes = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
-
-$stmt = $pdo->prepare("SELECT DISTINCT taranja FROM mpampianatra WHERE id = ?");
-$stmt->execute([$id_prof]);
 $matieres = [];
-foreach($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
-    foreach(explode(',', $row['taranja']) as $m) {
-        $m = trim($m);
-        if ($m) $matieres[$m] = $m;
+foreach (get_taranja_mpampianatra($pdo, $id_prof) as $m) {
+    $m = trim($m);
+    if ($m) $matieres[$m] = $m;
+}
+if (empty($matieres)) {
+    $stmt = $pdo->prepare("SELECT DISTINCT taranja FROM mpampianatra WHERE id = ?");
+    $stmt->execute([$id_prof]);
+    foreach($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        foreach(explode(',', $row['taranja'] ?? '') as $m) {
+            $m = trim($m);
+            if ($m) $matieres[$m] = $m;
+        }
     }
 }
 if (!$matieres) $matieres = ["Aucune matière trouvée" => "Aucune matière trouvée"];
+
+function resolve_prof_upload_url(string $path): string {
+    if ($path === '') return '';
+    if (file_exists(__DIR__ . '/' . $path)) return $path;
+    if (file_exists(__DIR__ . '/../mpianatra/' . $path)) return '../mpianatra/' . $path;
+    return $path;
+}
 
 $classe = $_GET['classe'] ?? ($classes[0] ?? '');
 $matiere = $_GET['matiere'] ?? (array_keys($matieres)[0] ?? '');
@@ -199,8 +212,12 @@ include("../sisiny_mpampianatra.php");
                                 <li class="list-group-item">
                                     <strong><?= htmlspecialchars($r['anarana']) ?> <?= htmlspecialchars($r['fanampiny']) ?></strong>
                                     - <span class="text-muted">Devoir: <?= htmlspecialchars($r['titre']) ?></span>
-                                    <?php if(!empty($r['fichier'])): ?>
-                                        <a href="<?= htmlspecialchars($r['fichier']) ?>" target="_blank" class="btn btn-sm btn-outline-primary ms-2"><i class="fas fa-eye"></i> Voir</a>
+                                    <?php if(!empty($r['fichier'])):
+                                        $url_rendu = resolve_prof_upload_url($r['fichier']);
+                                    ?>
+                                        <a href="<?= htmlspecialchars($url_rendu) ?>" target="_blank" download class="btn btn-sm btn-outline-primary ms-2">
+                                            <i class="fas fa-download me-1"></i>Télécharger
+                                        </a>
                                     <?php endif; ?>
                                     <span class="badge bg-secondary ms-2"><?= htmlspecialchars($r['date_envoi']) ?></span>
                                     <?php if($r['appreciation']): ?>
