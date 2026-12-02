@@ -44,7 +44,7 @@ if (isset($_SESSION['id']) && isset($_SESSION['profil'])) {
                 <span class="d-none d-lg-inline"><?= htmlspecialchars(t('welcome')) ?></span>
                 <img src="<?= $avatar ?>" alt="<?= htmlspecialchars(tr("Sarin'ny mpampiasa", "Photo de profil")) ?>" class="rounded-circle" style="width:36px;height:36px;object-fit:cover;">
                 <a href="/templates/mivoaka.php"
-                   class="btn btn-sm btn-danger d-inline-flex align-items-center gap-1"
+                   class="btn btn-sm btn-warning text-white d-inline-flex align-items-center gap-1"
                    title="<?= htmlspecialchars(t('logout')) ?>">
                     <i class="fas fa-sign-out-alt"></i>
                     <span class="d-none d-sm-inline"><?= htmlspecialchars(t('logout')) ?></span>
