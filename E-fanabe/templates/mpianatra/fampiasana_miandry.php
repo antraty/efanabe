@@ -2,12 +2,10 @@
 require_once __DIR__ . '/../../config/auth.php';
 require_role('mpianatra');
 require_once __DIR__ . '/../../config/db.php';
-if (!isset($_SESSION['id']) || $_SESSION['profil'] !== 'mpianatra') {
-    header('Location: ../fidirana.php');
-    exit;
-}
-$classe = $_SESSION['kilasy'];
-$id_mpianatra = $_SESSION['id'];
+require_once __DIR__ . '/../../config/sekoly.php';
+
+$classe = $_SESSION['kilasy'] ?? '';
+$id_mpianatra = (int)$_SESSION['id'];
 
 // Devoirs non rendus par l'élève
 $stmt = $pdo->prepare("
@@ -27,10 +25,8 @@ $stmt = $pdo->prepare("SELECT r.*, 'rakitra' as type_fampiasana FROM rakitra r W
 $stmt->execute([$classe]);
 $lecons = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Fusionner les deux listes
 $fampiasana = array_merge($devoirs, $lecons);
 
-// Tri par date (date_limite pour devoir, date_pub pour rakitra). NULL en dernier.
 usort($fampiasana, function($a, $b) {
     $dateA = $a['type_fampiasana'] === 'devoir' ? ($a['date_limite'] ?? '') : ($a['date_pub'] ?? '');
     $dateB = $b['type_fampiasana'] === 'devoir' ? ($b['date_limite'] ?? '') : ($b['date_pub'] ?? '');
@@ -41,11 +37,11 @@ usort($fampiasana, function($a, $b) {
 });
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fampiasana/Devoirs & Leçons miandry (toutes matières)</title>
+    <title><?= htmlspecialchars(tr('Fampiasana & Lesona miandry', 'Devoirs & Leçons en attente')) ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -55,15 +51,16 @@ usort($fampiasana, function($a, $b) {
 <?php include("../loha.php"); include("../sisiny_mpianatra.php"); ?>
 <main class="votoaty" id="votoaty">
 <div class="container py-4">
-    <h2>Ireo fampiasana/devoirs & leçons miandry (Kilasy <?= htmlspecialchars($classe ?? '') ?>)</h2>
+    <h2><?= htmlspecialchars(tr('Ireo fampiasana/devoirs & leçons miandry', 'Devoirs & leçons en attente')) ?> (<?= htmlspecialchars(t('class')) ?> <?= htmlspecialchars($classe) ?>)</h2>
+    <div class="table-responsive">
     <table class="table">
         <thead>
             <tr>
-                <th>Karazany</th>
-                <th>Taranja</th>
-                <th>Lohateny</th>
-                <th>Daty farany fandefasana</th>
-                <th>Hetsika</th>
+                <th><?= htmlspecialchars(tr('Karazany', 'Type')) ?></th>
+                <th><?= htmlspecialchars(t('subject')) ?></th>
+                <th><?= htmlspecialchars(tr('Lohateny', 'Titre')) ?></th>
+                <th><?= htmlspecialchars(tr('Daty farany fandefasana', 'Date limite / publication')) ?></th>
+                <th><?= htmlspecialchars(tr('Hetsika', 'Actions')) ?></th>
             </tr>
         </thead>
         <tbody>
@@ -71,16 +68,16 @@ usort($fampiasana, function($a, $b) {
             <tr>
                 <td>
                     <?php if(($f['type_fampiasana'] ?? '') === 'devoir'): ?>
-                        <span class="badge bg-warning text-dark">Fampiasana</span>
+                        <span class="badge bg-warning text-dark"><?= htmlspecialchars(tr('Fampiasana', 'Devoir')) ?></span>
                     <?php else: ?>
-                        <span class="badge bg-info text-dark">Lesona</span>
+                        <span class="badge bg-info text-dark"><?= htmlspecialchars(tr('Lesona', 'Leçon')) ?></span>
                     <?php endif; ?>
                 </td>
                 <td>
                     <?php
                         $matiere = $f['matiere'] ?? '';
                         if ($f['type_fampiasana'] === 'rakitra' && !$matiere) {
-                            echo "<span class='text-danger'>Tsy misy taraanja</span>";
+                            echo "<span class='text-danger'>" . htmlspecialchars(tr('Tsy misy taranja', 'Sans matière')) . "</span>";
                         } else {
                             echo htmlspecialchars($matiere);
                         }
@@ -96,25 +93,31 @@ usort($fampiasana, function($a, $b) {
                 </td>
                 <td>
                     <?php if(!empty($f['fichier'])): ?>
-                        <a href="<?= htmlspecialchars($f['fichier']) ?>" class="btn btn-sm btn-info" target="_blank">Alaina</a>
+                        <a href="<?= htmlspecialchars(resolve_upload_url($f['fichier'])) ?>" class="btn btn-sm btn-info" target="_blank">
+                            <?= htmlspecialchars(tr('Alaina', 'Télécharger')) ?>
+                        </a>
                     <?php endif; ?>
                     <?php if(($f['type_fampiasana'] ?? '') === 'devoir'): ?>
-                        <a href="taranja_manokana.php?matiere=<?= urlencode($f['matiere'] ?? '') ?>" class="btn btn-sm btn-success ms-2">Alefa</a>
+                        <a href="taranja_manokana.php?matiere=<?= urlencode($f['matiere'] ?? '') ?>" class="btn btn-sm btn-success ms-2">
+                            <?= htmlspecialchars(tr('Alefa', 'Rendre')) ?>
+                        </a>
                     <?php endif; ?>
                 </td>
             </tr>
             <?php endforeach; ?>
             <?php if(!$fampiasana): ?>
-            <tr><td colspan="5" class="text-muted">Tsy misy fampiasana/devoir na leçon miandry.</td></tr>
+            <tr><td colspan="5" class="text-muted"><?= htmlspecialchars(tr('Tsy misy fampiasana/devoir na leçon miandry.', 'Aucun devoir ou leçon en attente.')) ?></td></tr>
             <?php endif; ?>
         </tbody>
     </table>
+    </div>
     <div class="alert alert-info mt-3">
-        <b>NB :</b> Raha misy lesona eto <span class="text-danger">tsy misy taranja</span>,dia tsy ho hita n'aiza n'aiza izany. Manontania ny mpitantana
+        <b>NB :</b> <?= htmlspecialchars(tr("Raha misy lesona eto tsy misy taranja, dia tsy ho hita n'aiza n'aiza izany. Manontania ny mpitantana.", "Si une leçon n'a pas de matière assignée, contactez l'administration.")) ?>
+    </div>
 </div>
 </main>
 <?php include("../tongony.php"); ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
 <script src="../script.js"></script>
+</body>
 </html>

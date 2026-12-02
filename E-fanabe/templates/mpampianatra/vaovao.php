@@ -13,14 +13,14 @@ $stmt->execute();
 $actu = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaovao mpampianatra (tout)</title>
+    <title><?= htmlspecialchars(tr('Vaovao mpampianatra', 'Actualités professeur')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-     <link rel="stylesheet" href="../style.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
     <?php include __DIR__ . '/../pwa_head.php'; ?>
 </head>
 <body class="tany-fototra">
@@ -28,10 +28,10 @@ $actu = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php include("../sisiny_mpampianatra.php"); ?>
 <main class="votoaty" id="votoaty">
 <div class="container py-4">
-    <h2><i class="fas fa-newspaper me-2"></i>Vaovao sy Fampandrenesana rehetra</h2>
+    <h2><i class="fas fa-newspaper me-2"></i><?= htmlspecialchars(tr('Vaovao sy Fampandrenesana rehetra', 'Toutes les actualités et annonces')) ?></h2>
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-white">
-            <h5 class="mb-0">Fanavaozam-baovao avy amin'ny sekoly</h5>
+            <h5 class="mb-0"><?= htmlspecialchars(tr("Fanavaozam-baovao avy amin'ny sekoly", "Actualités de l'établissement")) ?></h5>
         </div>
         <div class="card-body">
             <ul class="list-group list-group-flush">
@@ -44,7 +44,7 @@ $actu = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </li>
             <?php endforeach; ?>
             <?php if (!$actu): ?>
-                <li class="list-group-item text-muted">Tsy misy vaovao.</li>
+                <li class="list-group-item text-muted"><?= htmlspecialchars(tr('Tsy misy vaovao.', 'Aucune actualité.')) ?></li>
             <?php endif; ?>
             </ul>
         </div>

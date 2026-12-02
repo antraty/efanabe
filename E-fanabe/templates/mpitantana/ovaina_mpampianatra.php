@@ -9,7 +9,7 @@ $stmt = $pdo->prepare("SELECT * FROM mpampianatra WHERE id=?");
 $stmt->execute([$id]);
 $mpampianatra = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$mpampianatra) { echo "Mpampianatra tsy hita."; exit; }
+if (!$mpampianatra) { echo htmlspecialchars(tr('Mpampianatra tsy hita.', 'Professeur introuvable.')); exit; }
 
 // Charger les matières actuelles
 $tarianja_existants = get_taranja_mpampianatra($pdo, $id);
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $chk = $pdo->prepare("SELECT id FROM mpampianatra WHERE solonanarana = ? AND id != ?");
     $chk->execute([$solonanarana, $id]);
     if ($solonanarana === '' || $chk->fetch()) {
-        $hafatra = '<div class="alert alert-danger">Efa misy mampiasa io solon\'anarana io na foana.</div>';
+        $hafatra = '<div class="alert alert-danger">' . htmlspecialchars(tr("Efa misy mampiasa io solon'anarana io na foana.", "Cet identifiant est vide ou déjà utilisé.")) . '</div>';
     } else {
         $anarana_sary = $mpampianatra['sary'];
         if (isset($_FILES['sary']) && $_FILES['sary']['error'] === UPLOAD_ERR_OK) {
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: lisitra_mpampianatra.php?ok=1');
             exit;
         } else {
-            $hafatra = '<div class="alert alert-danger">Nisy olana tamin\'ny fanavaozana.</div>';
+            $hafatra = '<div class="alert alert-danger">' . htmlspecialchars(tr("Nisy olana tamin'ny fanavaozana.", "Erreur lors de la mise à jour.")) . '</div>';
         }
     }
     // Recharger les matières pour affichage
@@ -82,11 +82,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $tarianja_json = json_encode(array_values($tarianja_existants));
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ovaina mpampianatra</title>
+    <title><?= htmlspecialchars(tr('Ovaina mpampianatra', 'Modifier professeur')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -97,16 +97,16 @@ $tarianja_json = json_encode(array_values($tarianja_existants));
 <?php include("../sisiny_mpitantana.php"); ?>
 <main class="votoaty" id="votoaty">
 <div class="container py-4">
-    <h2 class="mb-4"><i class="fas fa-user-edit me-2"></i>Ovaina mpampianatra</h2>
+    <h2 class="mb-4"><i class="fas fa-user-edit me-2"></i><?= htmlspecialchars(tr('Ovaina mpampianatra', 'Modifier le professeur')) ?></h2>
     <?php if ($hafatra) echo $hafatra; ?>
     <form class="row g-3" method="post" enctype="multipart/form-data">
         <?= csrf_field() ?>
         <div class="col-md-6">
-            <label class="form-label">Anarana</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></label>
             <input type="text" class="form-control" name="anarana" value="<?= htmlspecialchars($mpampianatra['anarana']) ?>" required>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Fanampiny</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Fanampiny', 'Prénom')) ?></label>
             <input type="text" class="form-control" name="fanampiny" value="<?= htmlspecialchars($mpampianatra['fanampiny']) ?>" required>
         </div>
         <div class="col-md-6">
@@ -114,61 +114,61 @@ $tarianja_json = json_encode(array_values($tarianja_existants));
             <input type="text" class="form-control" name="cin" value="<?= htmlspecialchars($mpampianatra['cin']) ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Daty nahaterahana</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Daty nahaterahana', 'Date de naissance')) ?></label>
             <input type="date" class="form-control" name="daty_nahaterahana" value="<?= htmlspecialchars($mpampianatra['daty_nahaterahana']) ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Lahy/Vavy</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Lahy/Vavy', 'Sexe')) ?></label>
             <select class="form-select" name="lahy_vavy">
-                <option value="lahy" <?= $mpampianatra['lahy_vavy']==='lahy'?'selected':'' ?>>Lahy</option>
-                <option value="vavy" <?= $mpampianatra['lahy_vavy']==='vavy'?'selected':'' ?>>Vavy</option>
+                <option value="lahy" <?= $mpampianatra['lahy_vavy']==='lahy'?'selected':'' ?>><?= htmlspecialchars(tr('Lahy', 'Homme')) ?></option>
+                <option value="vavy" <?= $mpampianatra['lahy_vavy']==='vavy'?'selected':'' ?>><?= htmlspecialchars(tr('Vavy', 'Femme')) ?></option>
             </select>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Nomeraon-telefaonina</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Nomeraon-telefaonina', 'Téléphone')) ?></label>
             <input type="tel" class="form-control" name="finday" value="<?= htmlspecialchars($mpampianatra['finday'] ?? '') ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Mailaka (Email)</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Mailaka (Email)', 'Email')) ?></label>
             <input type="email" class="form-control" name="mailaka" value="<?= htmlspecialchars($mpampianatra['mailaka'] ?? '') ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Adiresy</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Adiresy', 'Adresse')) ?></label>
             <input type="text" class="form-control" name="adiresy" value="<?= htmlspecialchars($mpampianatra['adiresy'] ?? '') ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Diploma</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Diploma', 'Diplôme')) ?></label>
             <input type="text" class="form-control" name="diploma" value="<?= htmlspecialchars($mpampianatra['diploma'] ?? '') ?>">
         </div>
 
         <!-- === MULTI-MATIÈRES === -->
         <div class="col-12">
-            <label class="form-label fw-bold"><i class="fas fa-book me-1"></i>Taranja ampianarina (azo maromaro)</label>
+            <label class="form-label fw-bold"><i class="fas fa-book me-1"></i><?= htmlspecialchars(tr('Taranja ampianarina (azo maromaro)', 'Matières enseignées (multi-matières)')) ?></label>
             <div class="card border-primary">
                 <div class="card-body">
                     <div id="tarianja-container" class="mb-3"></div>
                     <div class="input-group">
                         <input type="text" id="taranja-input" class="form-control"
-                            placeholder="Ex: Matematika, Fizika...">
+                            placeholder="<?= htmlspecialchars(tr('Ohatra: Matematika, Fizika...', 'Ex: Mathématiques, Physique...')) ?>">
                         <button type="button" class="btn btn-outline-primary" onclick="ajouterTaranja()">
-                            <i class="fas fa-plus"></i> Ampio
+                            <i class="fas fa-plus"></i> <?= htmlspecialchars(tr('Ampio', 'Ajouter')) ?>
                         </button>
                     </div>
-                    <small class="text-muted">Tsindrio "Ampio" na Enter aorian'ny fanoratana ny taranja tsirairay.</small>
+                    <small class="text-muted"><?= htmlspecialchars(tr('Tsindrio "Ampio" na Enter aorian\'ny fanoratana ny taranja tsirairay.', 'Cliquez sur "Ajouter" ou Entrée après chaque matière.')) ?></small>
                 </div>
             </div>
         </div>
 
         <div class="col-md-6">
-            <label class="form-label">Solon'anarana (Username)</label>
+            <label class="form-label"><?= htmlspecialchars(t('username')) ?></label>
             <input type="text" class="form-control" name="solonanarana" value="<?= htmlspecialchars($mpampianatra['solonanarana'] ?? '') ?>" required>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Tenimiafina vaovao <small class="text-muted">(avelao foana raha tsy ovaina)</small></label>
+            <label class="form-label"><?= htmlspecialchars(tr('Tenimiafina vaovao', 'Nouveau mot de passe')) ?> <small class="text-muted">(<?= htmlspecialchars(tr('avelao foana raha tsy ovaina', 'laisser vide si inchangé')) ?>)</small></label>
             <input type="password" class="form-control" name="tenimiafina_vaovao" autocomplete="new-password" placeholder="••••••••">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Sary vaovao (optionnel)</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Sary vaovao (optionnel)', 'Nouvelle photo (optionnel)')) ?></label>
             <input type="file" class="form-control" name="sary" accept="image/*">
             <?php if (!empty($mpampianatra['sary'])): ?>
                 <div class="mt-1">
@@ -179,8 +179,8 @@ $tarianja_json = json_encode(array_values($tarianja_existants));
             <?php endif; ?>
         </div>
         <div class="col-12 d-flex gap-2">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Tehirizo</button>
-            <a href="lisitra_mpampianatra.php" class="btn btn-secondary">Hiala</a>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i><?= htmlspecialchars(t('save')) ?></button>
+            <a href="lisitra_mpampianatra.php" class="btn btn-secondary"><?= htmlspecialchars(t('cancel')) ?></a>
         </div>
     </form>
 </div>
@@ -210,7 +210,7 @@ function retirerTaranja(idx) {
 function afficherTarianja() {
     const container = document.getElementById('tarianja-container');
     if (tarianja.length === 0) {
-        container.innerHTML = '<p class="text-muted small mb-0">Tsy mbola nisy taranja nampidirina.</p>';
+        container.innerHTML = '<p class="text-muted small mb-0"><?= htmlspecialchars(tr('Tsy mbola nisy taranja nampidirina.', 'Aucune matière ajoutée pour le moment.'), ENT_QUOTES) ?></p>';
         return;
     }
     let html = '<div class="d-flex flex-wrap gap-2">';

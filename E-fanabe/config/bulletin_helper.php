@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/lang.php';
+
 /**
  * Calcul du bulletin scolaire (moyennes pondérées par matière, moyenne générale,
  * et récapitulatif des absences/retards) pour un élève donné.
@@ -57,7 +59,7 @@ function build_student_bulletin(PDO $pdo, int $studentId, int $trimester = 1, st
         'student' => $student,
         'subjects' => $subjects,
         'general_avg' => $generalAvg,
-        'general_appreciation' => $generalAvg !== null ? bulletin_appreciation($generalAvg) : 'Tsy mbola misy naoty',
+        'general_appreciation' => $generalAvg !== null ? bulletin_appreciation($generalAvg) : tr('Tsy mbola misy naoty', 'Aucune note pour le moment'),
         'absences' => (int) ($att['absences'] ?? 0),
         'retards' => (int) ($att['retards'] ?? 0),
     ];
@@ -65,9 +67,9 @@ function build_student_bulletin(PDO $pdo, int $studentId, int $trimester = 1, st
 
 function bulletin_appreciation(float $avg): string
 {
-    if ($avg >= 16) return 'Tsara indrindra (Très bien)';
-    if ($avg >= 14) return 'Tsara (Bien)';
-    if ($avg >= 12) return 'Antonony tsara (Assez bien)';
-    if ($avg >= 10) return 'Antonony (Passable)';
-    return 'Tokony hiezaka (À améliorer)';
+    if ($avg >= 16) return tr('Tsara indrindra', 'Très bien');
+    if ($avg >= 14) return tr('Tsara', 'Bien');
+    if ($avg >= 12) return tr('Antonony tsara', 'Assez bien');
+    if ($avg >= 10) return tr('Antonony', 'Passable');
+    return tr('Tokony hiezaka', 'À améliorer');
 }

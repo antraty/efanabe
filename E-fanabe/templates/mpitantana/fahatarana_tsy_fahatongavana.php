@@ -5,41 +5,37 @@ require_once __DIR__ . '/../../config/db.php';
 $fanontaniana = $pdo->query("SELECT * FROM fahatarana_tsy_fahatongavana ORDER BY daty DESC");
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fahatarana sy tsy fahatongavana</title>
+    <title><?= htmlspecialchars(tr('Fahatarana sy tsy fahatongavana', 'Retards et absences')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css">
     <?php include __DIR__ . '/../pwa_head.php'; ?>
 </head>
 <body class="tany-fototra">
-     <?php
-include("../loha.php");  
-?>
-<?php
-include("../sisiny_mpitantana.php");  
-?>
+     <?php include("../loha.php"); ?>
+     <?php include("../sisiny_mpitantana.php"); ?>
 
 <main class="votoaty" id="votoaty">
     <div class="container-fluid">
-        <h2>Fitantanana fahatarana sy tsy fahantongavana</h2>
+        <h2><?= htmlspecialchars(tr('Fitantanana fahatarana sy tsy fahantongavana', 'Gestion des retards et absences')) ?></h2>
         <div class="card shadow-sm">
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>Sokajy</th>
-                                <th>Anarana</th>
-                                <th>Fanampiny</th>
-                                <th>Kilasy</th>
-                                <th>Daty</th>
-                                <th>Karazana</th>
-                                <th>Fanamarihana</th>
-                                <th>Hetsika</th>
+                                <th><?= htmlspecialchars(tr('Sokajy', 'Catégorie')) ?></th>
+                                <th><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></th>
+                                <th><?= htmlspecialchars(tr('Fanampiny', 'Prénom')) ?></th>
+                                <th><?= htmlspecialchars(t('class')) ?></th>
+                                <th><?= htmlspecialchars(tr('Daty', 'Date')) ?></th>
+                                <th><?= htmlspecialchars(tr('Karazana', 'Type')) ?></th>
+                                <th><?= htmlspecialchars(tr('Fanamarihana', 'Remarque')) ?></th>
+                                <th><?= htmlspecialchars(tr('Hetsika', 'Actions')) ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -54,7 +50,7 @@ include("../sisiny_mpitantana.php");
                                 <td><?= htmlspecialchars($f['fanamarihana']) ?></td>
                                 <td>
                                     <a href="ovaina_fahatarana.php?id=<?= $f['id'] ?>" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
-                                    <a href="fafana_fahatarana.php?id=<?= $f['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Tena hofafana ve?');"><i class="fas fa-trash"></i></a>
+                                    <a href="fafana_fahatarana.php?id=<?= $f['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('<?= htmlspecialchars(tr('Tena hofafana ve?', 'Supprimer ?'), ENT_QUOTES) ?>');"><i class="fas fa-trash"></i></a>
                                 </td>
                             </tr>
                         <?php endwhile; ?>

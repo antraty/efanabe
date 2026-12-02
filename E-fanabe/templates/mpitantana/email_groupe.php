@@ -121,22 +121,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         log_action($pdo, 'EMAIL_GROUPE', "Sujet: {$sujet} | Cible: {$cibleLabel} | Interne: {$internalCount} | Email: {$mailRes['status']}");
 
         $feedback = "<div class='alert alert-success'>
-            <strong>Vita ny fandefasana!</strong><br>
-            <i class='fas fa-inbox me-1'></i> Hafatra anatiny (ao amin'ny app): <b>{$internalCount}</b> mpandray nahazo.<br>
-            <i class='fas fa-envelope me-1'></i> Email ivelany: <b>{$mailRes['status']}</b>"
-            . ($publierVaovao ? "<br><i class='fas fa-newspaper me-1'></i> Navoaka tao amin'ny Vaovao ihany koa." : "")
+            <strong>" . htmlspecialchars(tr('Vita ny fandefasana!', 'Envoi terminé !')) . "</strong><br>
+            <i class='fas fa-inbox me-1'></i> " . htmlspecialchars(tr("Hafatra anatiny (ao amin'ny app):", 'Messagerie interne (dans l\'app) :')) . " <b>{$internalCount}</b> " . htmlspecialchars(tr('mpandray nahazo.', 'destinataire(s) notifié(s).')) . "<br>
+            <i class='fas fa-envelope me-1'></i> " . htmlspecialchars(tr('Email ivelany:', 'Email externe :')) . " <b>" . htmlspecialchars($mailRes['status']) . "</b>"
+            . ($publierVaovao ? "<br><i class='fas fa-newspaper me-1'></i> " . htmlspecialchars(tr("Navoaka tao amin'ny Vaovao ihany koa.", "Également publié dans les Actualités.")) : "")
             . "</div>";
     } else {
-        $feedback = "<div class='alert alert-danger'>Fenoy ny lohateny sy ny hafatra.</div>";
+        $feedback = "<div class='alert alert-danger'>" . htmlspecialchars(tr('Fenoy ny lohateny sy ny hafatra.', 'Veuillez remplir l\'objet et le message.')) . "</div>";
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hafatra sy Email iombonana</title>
+    <title><?= htmlspecialchars(tr('Hafatra sy Email iombonana', 'Messages et Emails groupés')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -148,15 +148,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <main class="votoaty" id="votoaty">
 <div class="container py-3">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-        <h2 class="mb-0"><i class="fas fa-envelope-open-text me-2"></i>Hafatra sy Email iombonana</h2>
+        <h2 class="mb-0"><i class="fas fa-envelope-open-text me-2"></i><?= htmlspecialchars(tr('Hafatra sy Email iombonana', 'Messages et Emails groupés')) ?></h2>
         <a href="hafatra.php" class="btn btn-outline-primary btn-sm">
-            <i class="fas fa-inbox me-1"></i> Boatin-kafatra &amp; Valiny
+            <i class="fas fa-inbox me-1"></i> <?= htmlspecialchars(tr('Boatin-kafatra & Valiny', 'Boîte de réception & Réponses')) ?>
         </a>
     </div>
 
     <div class="alert alert-light border small mb-3">
         <i class="fas fa-info-circle text-primary me-1"></i>
-        Ny hafatra alefa eto dia tonga <strong>avy hatrany ao amin'ny boaty hafatra (Hafatra)</strong> an'ny mpampianatra sy mpianatra ato amin'ny app (afaka mamaly izy ireo), ary alefa amin'ny <strong>email</strong> ihany koa raha misy adiresy mailaka voasoratra.
+        <?= htmlspecialchars(tr("Ny hafatra alefa eto dia tonga avy hatrany ao amin'ny boaty hafatra (Hafatra) an'ny mpampianatra sy mpianatra ato amin'ny app, ary alefa amin'ny email ihany koa raha misy adiresy mailaka voasoratra.", "Les messages envoyés ici arrivent directement dans la messagerie interne de l'application, et sont aussi envoyés par email si une adresse est renseignée.")) ?>
     </div>
 
     <?= $feedback ?>
@@ -166,20 +166,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <form method="post">
                 <?= csrf_field() ?>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Mpandray (Destinataires)</label>
+                    <label class="form-label fw-bold"><?= htmlspecialchars(tr('Mpandray (Destinataires)', 'Destinataires')) ?></label>
                     <select name="cible" id="cibleSelect" class="form-select">
-                        <option value="rehetra">Sekoly manontolo (Mpampianatra rehetra + Mpianatra rehetra)</option>
-                        <option value="mpampianatra">Mpampianatra rehetra</option>
-                        <option value="mpianatra">Mpianatra rehetra (+ Ray aman-dreny)</option>
-                        <option value="kilasy_mpianatra">Mpianatra amin'ny kilasy iray manokana</option>
-                        <option value="kilasy_mpampianatra">Mpampianatra mampianatra kilasy iray</option>
-                        <option value="mpianatra_iray">Mpianatra iray ihany</option>
-                        <option value="mpampianatra_iray">Mpampianatra iray ihany</option>
+                        <option value="rehetra"><?= htmlspecialchars(tr('Sekoly manontolo (Mpampianatra rehetra + Mpianatra rehetra)', 'Tout l\'établissement (Professeurs + Élèves)')) ?></option>
+                        <option value="mpampianatra"><?= htmlspecialchars(tr('Mpampianatra rehetra', 'Tous les professeurs')) ?></option>
+                        <option value="mpianatra"><?= htmlspecialchars(tr('Mpianatra rehetra (+ Ray aman-dreny)', 'Tous les élèves (+ Parents)')) ?></option>
+                        <option value="kilasy_mpianatra"><?= htmlspecialchars(tr("Mpianatra amin'ny kilasy iray manokana", 'Élèves d\'une classe')) ?></option>
+                        <option value="kilasy_mpampianatra"><?= htmlspecialchars(tr('Mpampianatra mampianatra kilasy iray', 'Professeurs d\'une classe')) ?></option>
+                        <option value="mpianatra_iray"><?= htmlspecialchars(tr('Mpianatra iray ihany', 'Un seul élève')) ?></option>
+                        <option value="mpampianatra_iray"><?= htmlspecialchars(tr('Mpampianatra iray ihany', 'Un seul professeur')) ?></option>
                     </select>
                 </div>
 
                 <div class="mb-3 d-none" id="wrapKilasy">
-                    <label class="form-label">Safidio ny kilasy</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Safidio ny kilasy', 'Choisir la classe')) ?></label>
                     <select name="kilasy_sel" class="form-select">
                         <?php foreach ($classes as $c): ?>
                             <option value="<?= htmlspecialchars($c) ?>"><?= htmlspecialchars($c) ?></option>
@@ -188,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="mb-3 d-none" id="wrapMpianatra">
-                    <label class="form-label">Safidio ny mpianatra</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Safidio ny mpianatra', 'Choisir l\'élève')) ?></label>
                     <select name="mpianatra_id" class="form-select">
                         <?php foreach ($all_students as $s): ?>
                             <option value="<?= (int)$s['id'] ?>">
@@ -199,7 +199,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="mb-3 d-none" id="wrapMpampianatra">
-                    <label class="form-label">Safidio ny mpampianatra</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Safidio ny mpampianatra', 'Choisir le professeur')) ?></label>
                     <select name="mpampianatra_id" class="form-select">
                         <?php foreach ($all_teachers as $t): ?>
                             <option value="<?= (int)$t['id'] ?>">
@@ -210,18 +210,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Lohateny (Sujet)</label>
+                    <label class="form-label fw-bold"><?= htmlspecialchars(tr('Lohateny (Sujet)', 'Objet')) ?></label>
                     <input type="text" name="sujet" class="form-control" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Votoatin'ny hafatra</label>
+                    <label class="form-label fw-bold"><?= htmlspecialchars(tr("Votoatin'ny hafatra", 'Contenu du message')) ?></label>
                     <textarea name="message" rows="5" class="form-control" required></textarea>
                 </div>
                 <div class="form-check mb-3">
                     <input class="form-check-input" type="checkbox" name="publier_vaovao" id="publier_vaovao">
-                    <label class="form-check-label" for="publier_vaovao">Avoaka ao amin'ny Vaovao ihany koa</label>
+                    <label class="form-check-label" for="publier_vaovao"><?= htmlspecialchars(tr("Avoaka ao amin'ny Vaovao ihany koa", "Publier également dans les Actualités")) ?></label>
                 </div>
-                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> Alefa</button>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> <?= htmlspecialchars(tr('Alefa', 'Envoyer')) ?></button>
             </form>
         </div>
     </div>

@@ -23,11 +23,11 @@ try {
 } catch (Throwable $e) {}
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Fanabe - Admin</title>
+    <title>E-Fanabe - <?= htmlspecialchars(t('role_admin')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -68,20 +68,20 @@ try {
     <div class="container-fluid py-3">
         <div class="takelaka-fandraisana">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h2 class="mb-0"><i class="fas fa-chalkboard text-primary me-2"></i>Pejy fandraisana (Admin)</h2>
+                <h2 class="mb-0"><i class="fas fa-chalkboard text-primary me-2"></i><?= htmlspecialchars(tr('Pejy fandraisana (Admin)', 'Tableau de bord (Administration)')) ?></h2>
             </div>
 
             <div class="alert alert-info mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div>
                     <i class="fas fa-info-circle me-2"></i>
-                    Eto no itantanana ny mpampiasa, mpianatra, mpampianatra, fandaharam-potoana sy vaovao rehetra.
+                    <?= htmlspecialchars(tr('Eto no itantanana ny mpampiasa, mpianatra, mpampianatra, fandaharam-potoana sy vaovao rehetra.', 'Gérez ici les utilisateurs, élèves, professeurs, emplois du temps et actualités.')) ?>
                 </div>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     <span class="badge bg-primary fs-6">
-                        <i class="fas fa-calendar me-1"></i>Taom-pianarana : <?= htmlspecialchars($taom_courant) ?>
+                        <i class="fas fa-calendar me-1"></i><?= htmlspecialchars(t('school_year')) ?> : <?= htmlspecialchars($taom_courant) ?>
                     </span>
                     <a href="config_sekoly.php" class="btn btn-sm btn-primary">
-                        <i class="fas fa-cog me-1"></i>Ovàna
+                        <i class="fas fa-cog me-1"></i><?= htmlspecialchars(tr('Ovàna', 'Modifier')) ?>
                     </a>
                 </div>
             </div>
@@ -95,7 +95,7 @@ try {
                                 <div class="admin-action-icon bg-primary text-white"><i class="fas fa-user-graduate"></i></div>
                                 <div>
                                     <div class="fs-4 fw-bold text-primary"><?= $nb_mpianatra ?></div>
-                                    <div class="small text-muted">Mpianatra (<?= htmlspecialchars($taom_courant) ?>)</div>
+                                    <div class="small text-muted"><?= htmlspecialchars(tr('Mpianatra', 'Élèves')) ?> (<?= htmlspecialchars($taom_courant) ?>)</div>
                                 </div>
                             </div>
                         </div>
@@ -108,7 +108,7 @@ try {
                                 <div class="admin-action-icon bg-success text-white"><i class="fas fa-chalkboard-teacher"></i></div>
                                 <div>
                                     <div class="fs-4 fw-bold text-success"><?= $nb_mpampianatra ?></div>
-                                    <div class="small text-muted">Mpampianatra</div>
+                                    <div class="small text-muted"><?= htmlspecialchars(tr('Mpampianatra', 'Professeurs')) ?></div>
                                 </div>
                             </div>
                         </div>
@@ -121,7 +121,7 @@ try {
                                 <div class="admin-action-icon bg-warning text-dark"><i class="fas fa-comments"></i></div>
                                 <div>
                                     <div class="fs-4 fw-bold text-dark"><?= $nb_unread ?></div>
-                                    <div class="small text-muted">Hafatra tsy voavaky</div>
+                                    <div class="small text-muted"><?= htmlspecialchars(tr('Hafatra tsy voavaky', 'Messages non lus')) ?></div>
                                 </div>
                             </div>
                         </div>
@@ -132,29 +132,29 @@ try {
             <!-- Boutons d'actions avec design -->
             <div class="row g-4">
                 <div class="col-md-6">
-                    <h4 class="mb-3"><i class="fas fa-user-plus text-success me-2"></i>Fisoratana anarana</h4>
+                    <h4 class="mb-3"><i class="fas fa-user-plus text-success me-2"></i><?= htmlspecialchars(tr('Fisoratana anarana', 'Inscriptions')) ?></h4>
                     <div class="d-grid gap-3">
                         <a href="fanoratana_mpianatra.php" class="admin-action-btn bg-success bg-opacity-10 text-success">
                             <span class="admin-action-icon bg-success text-white"><i class="fas fa-user-plus"></i></span>
                             <div class="flex-grow-1">
-                                <div>Mpianatra vaovao</div>
-                                <small class="fw-normal text-muted">Hanoratra mpianatra sy kilasy</small>
+                                <div><?= htmlspecialchars(tr('Mpianatra vaovao', 'Nouvel élève')) ?></div>
+                                <small class="fw-normal text-muted"><?= htmlspecialchars(tr('Hanoratra mpianatra sy kilasy', 'Inscrire un élève et sa classe')) ?></small>
                             </div>
                             <i class="fas fa-chevron-right"></i>
                         </a>
                         <a href="fanoratana_mpampianatra.php" class="admin-action-btn bg-primary bg-opacity-10 text-primary">
                             <span class="admin-action-icon bg-primary text-white"><i class="fas fa-user-tie"></i></span>
                             <div class="flex-grow-1">
-                                <div>Mpampianatra vaovao</div>
-                                <small class="fw-normal text-muted">Hanoratra mpampianatra sy taranja</small>
+                                <div><?= htmlspecialchars(tr('Mpampianatra vaovao', 'Nouveau professeur')) ?></div>
+                                <small class="fw-normal text-muted"><?= htmlspecialchars(tr('Hanoratra mpampianatra sy taranja', 'Inscrire un professeur et ses matières')) ?></small>
                             </div>
                             <i class="fas fa-chevron-right"></i>
                         </a>
                         <a href="import_mpianatra.php" class="admin-action-btn bg-secondary bg-opacity-10 text-dark">
                             <span class="admin-action-icon bg-secondary text-white"><i class="fas fa-file-import"></i></span>
                             <div class="flex-grow-1">
-                                <div>Hanafatra mpianatra (CSV)</div>
-                                <small class="fw-normal text-muted">Fampidirana maromaro miaraka</small>
+                                <div><?= htmlspecialchars(tr('Hanafatra mpianatra (CSV)', 'Importer des élèves (CSV)')) ?></div>
+                                <small class="fw-normal text-muted"><?= htmlspecialchars(tr('Fampidirana maromaro miaraka', 'Importation groupée')) ?></small>
                             </div>
                             <i class="fas fa-chevron-right"></i>
                         </a>
@@ -162,29 +162,29 @@ try {
                 </div>
 
                 <div class="col-md-6">
-                    <h4 class="mb-3"><i class="fas fa-cogs text-warning me-2"></i>Fitantanana hafa</h4>
+                    <h4 class="mb-3"><i class="fas fa-cogs text-warning me-2"></i><?= htmlspecialchars(tr('Fitantanana hafa', 'Autres gestions')) ?></h4>
                     <div class="d-grid gap-3">
                         <a href="lisitra_fandaharana.php" class="admin-action-btn bg-info bg-opacity-10 text-dark">
                             <span class="admin-action-icon bg-info text-white"><i class="fas fa-calendar-alt"></i></span>
                             <div class="flex-grow-1">
-                                <div>Fandaharam-potoana (Agenda)</div>
-                                <small class="fw-normal text-muted">Hijery sy hanampy fandaharana</small>
+                                <div><?= htmlspecialchars(tr('Fandaharam-potoana (Agenda)', 'Emploi du temps (Agenda)')) ?></div>
+                                <small class="fw-normal text-muted"><?= htmlspecialchars(tr('Hijery sy hanampy fandaharana', 'Consulter et ajouter des cours')) ?></small>
                             </div>
                             <i class="fas fa-chevron-right"></i>
                         </a>
                         <a href="fampahafantarana.php" class="admin-action-btn bg-warning bg-opacity-10 text-dark">
                             <span class="admin-action-icon bg-warning text-dark"><i class="fas fa-bullhorn"></i></span>
                             <div class="flex-grow-1">
-                                <div>Vaovao / Fampahafantarana</div>
-                                <small class="fw-normal text-muted">Hamoaka vaovao ho an'ny rehetra</small>
+                                <div><?= htmlspecialchars(tr('Vaovao / Fampahafantarana', 'Actualités / Annonces')) ?></div>
+                                <small class="fw-normal text-muted"><?= htmlspecialchars(tr('Hamoaka vaovao ho an\'ny rehetra', 'Publier une annonce générale')) ?></small>
                             </div>
                             <i class="fas fa-chevron-right"></i>
                         </a>
                         <a href="email_groupe.php" class="admin-action-btn bg-danger bg-opacity-10 text-danger">
                             <span class="admin-action-icon bg-danger text-white"><i class="fas fa-envelope-open-text"></i></span>
                             <div class="flex-grow-1">
-                                <div>Email iombonana &amp; Hafatra</div>
-                                <small class="fw-normal text-muted">Handefa hafatra amin'ny kilasy na mpampianatra</small>
+                                <div><?= htmlspecialchars(tr('Email iombonana & Hafatra', 'Email groupé & Messages')) ?></div>
+                                <small class="fw-normal text-muted"><?= htmlspecialchars(tr('Handefa hafatra amin\'ny kilasy na mpampianatra', 'Envoyer un message à une classe ou aux professeurs')) ?></small>
                             </div>
                             <i class="fas fa-chevron-right"></i>
                         </a>

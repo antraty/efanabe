@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $votoaty,
                 $orig['parent_id'] ? (int)$orig['parent_id'] : (int)$orig['id']
             );
-            $feedback = '<div class="alert alert-success">Lasa ny valin-kafatra!</div>';
+            $feedback = '<div class="alert alert-success">' . htmlspecialchars(tr('Lasa ny valin-kafatra!', 'Réponse envoyée !')) . '</div>';
         }
     } elseif ($action === 'send') {
         $destType = $_POST['dest_type'] ?? '';
@@ -82,9 +82,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($sujet !== '' && $votoaty !== '' && !empty($targets)) {
             $cnt = send_internal_message($pdo, $currentRole, $userId, $userName, $targets, $sujet, $votoaty);
             if (!empty($emails)) send_school_email($pdo, $emails, $sujet, $votoaty);
-            $feedback = "<div class='alert alert-success'>Hafatra lasa soa aman-tsara ({$cnt} mpandray)!</div>";
+            $feedback = "<div class='alert alert-success'>" . htmlspecialchars(tr("Hafatra lasa soa aman-tsara ({$cnt} mpandray)!", "Message envoyé avec succès ({$cnt} destinataire(s)) !")) . "</div>";
         } else {
-            $feedback = '<div class="alert alert-danger">Safidio ny mpandray ary fenoy ny lohateny sy ny hafatra.</div>';
+            $feedback = '<div class="alert alert-danger">' . htmlspecialchars(tr('Safidio ny mpandray ary fenoy ny lohateny sy ny hafatra.', 'Veuillez choisir un destinataire et remplir l\'objet et le message.')) . '</div>';
         }
     }
 }
@@ -120,11 +120,11 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
     : [];
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hafatra – e-Fanabe</title>
+    <title><?= htmlspecialchars(t('messages')) ?> – e-Fanabe</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -136,9 +136,9 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
 <main class="votoaty" id="votoaty">
 <div class="container-fluid py-3">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-        <h2 class="mb-0"><i class="fas fa-comments me-2 text-primary"></i>Hafatra (Messagerie)</h2>
+        <h2 class="mb-0"><i class="fas fa-comments me-2 text-primary"></i><?= htmlspecialchars(tr('Hafatra (Messagerie)', 'Messagerie')) ?></h2>
         <?php if ($currentRole === 'admin'): ?>
-            <a href="email_groupe.php" class="btn btn-primary btn-sm"><i class="fas fa-bullhorn me-1"></i> Email &amp; Hafatra iombonana</a>
+            <a href="email_groupe.php" class="btn btn-primary btn-sm"><i class="fas fa-bullhorn me-1"></i> <?= htmlspecialchars(tr('Email & Hafatra iombonana', 'Email & Message groupé')) ?></a>
         <?php endif; ?>
     </div>
 
@@ -147,17 +147,17 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
     <ul class="nav nav-tabs mb-3">
         <li class="nav-item">
             <a class="nav-link <?= $tab === 'inbox' ? 'active' : '' ?>" href="?tab=inbox">
-                <i class="fas fa-inbox me-1"></i> Voaray (<?= count($inboxRows) ?>)
+                <i class="fas fa-inbox me-1"></i> <?= htmlspecialchars(tr('Voaray', 'Boîte de réception')) ?> (<?= count($inboxRows) ?>)
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link <?= $tab === 'sent' ? 'active' : '' ?>" href="?tab=sent">
-                <i class="fas fa-paper-plane me-1"></i> Nalefa (<?= count($sentRows) ?>)
+                <i class="fas fa-paper-plane me-1"></i> <?= htmlspecialchars(tr('Nalefa', 'Envoyés')) ?> (<?= count($sentRows) ?>)
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link <?= $tab === 'compose' ? 'active' : '' ?>" href="?tab=compose">
-                <i class="fas fa-pen me-1"></i> Hanoratra hafatra
+                <i class="fas fa-pen me-1"></i> <?= htmlspecialchars(tr('Hanoratra hafatra', 'Nouveau message')) ?>
             </a>
         </li>
     </ul>
@@ -166,11 +166,11 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
         <div class="card shadow-sm mb-4 border-primary">
             <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                 <span><strong><?= htmlspecialchars($openMsg['sujet']) ?></strong></span>
-                <a href="?tab=<?= htmlspecialchars($tab) ?>" class="btn btn-sm btn-light">Hidio</a>
+                <a href="?tab=<?= htmlspecialchars($tab) ?>" class="btn btn-sm btn-light"><?= htmlspecialchars(tr('Hidio', 'Fermer')) ?></a>
             </div>
             <div class="card-body">
                 <p class="text-muted small mb-2">
-                    Avy amin'ny: <strong><?= htmlspecialchars($openMsg['sender_name']) ?></strong> (<?= htmlspecialchars($openMsg['sender_role']) ?>)
+                    <?= htmlspecialchars(tr("Avy amin'ny:", 'De :')) ?> <strong><?= htmlspecialchars($openMsg['sender_name']) ?></strong> (<?= htmlspecialchars($openMsg['sender_role']) ?>)
                     &bull; <?= date('d/m/Y H:i', strtotime($openMsg['created_at'])) ?>
                 </p>
                 <div class="p-3 bg-light rounded mb-3" style="white-space:pre-line;"><?= htmlspecialchars($openMsg['votoaty']) ?></div>
@@ -180,9 +180,9 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
                         <?= csrf_field() ?>
                         <input type="hidden" name="action" value="reply">
                         <input type="hidden" name="orig_id" value="<?= (int)$openMsg['id'] ?>">
-                        <label class="form-label fw-bold"><i class="fas fa-reply me-1"></i>Hamaly ity hafatra ity</label>
-                        <textarea name="votoaty" rows="3" class="form-control mb-2" required placeholder="Soraty eto ny valiny..."></textarea>
-                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-paper-plane me-1"></i> Alefa ny valiny</button>
+                        <label class="form-label fw-bold"><i class="fas fa-reply me-1"></i><?= htmlspecialchars(tr('Hamaly ity hafatra ity', 'Répondre à ce message')) ?></label>
+                        <textarea name="votoaty" rows="3" class="form-control mb-2" required placeholder="<?= htmlspecialchars(tr('Soraty eto ny valiny...', 'Écrivez votre réponse ici...')) ?>"></textarea>
+                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-paper-plane me-1"></i> <?= htmlspecialchars(tr('Alefa ny valiny', 'Envoyer la réponse')) ?></button>
                     </form>
                 <?php endif; ?>
             </div>
@@ -196,20 +196,20 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="send">
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Mpandray</label>
+                        <label class="form-label fw-bold"><?= htmlspecialchars(tr('Mpandray', 'Destinataire')) ?></label>
                         <select name="dest_type" id="destType" class="form-select">
                             <?php if ($currentRole !== 'admin'): ?>
-                                <option value="admin">Mpitantana (Administration)</option>
+                                <option value="admin"><?= htmlspecialchars(tr('Mpitantana (Administration)', 'Administration')) ?></option>
                             <?php endif; ?>
-                            <option value="mpampianatra_iray">Mpampianatra iray</option>
+                            <option value="mpampianatra_iray"><?= htmlspecialchars(tr('Mpampianatra iray', 'Un professeur')) ?></option>
                             <?php if (in_array($currentRole, ['admin', 'mpampianatra'], true)): ?>
-                                <option value="mpianatra_iray">Mpianatra iray</option>
-                                <option value="kilasy">Kilasy iray manontolo</option>
+                                <option value="mpianatra_iray"><?= htmlspecialchars(tr('Mpianatra iray', 'Un élève')) ?></option>
+                                <option value="kilasy"><?= htmlspecialchars(tr('Kilasy iray manontolo', 'Toute une classe')) ?></option>
                             <?php endif; ?>
                         </select>
                     </div>
                     <div class="mb-3 d-none" id="boxProf">
-                        <label class="form-label">Safidio ny mpampianatra</label>
+                        <label class="form-label"><?= htmlspecialchars(tr('Safidio ny mpampianatra', 'Choisir le professeur')) ?></label>
                         <select name="mpampianatra_id" class="form-select">
                             <?php foreach ($teachers as $t): ?>
                                 <option value="<?= (int)$t['id'] ?>"><?= htmlspecialchars($t['anarana'].' '.$t['fanampiny'].(!empty($t['taranja']) ? ' ('.$t['taranja'].')' : '')) ?></option>
@@ -218,7 +218,7 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
                     </div>
                     <?php if (in_array($currentRole, ['admin', 'mpampianatra'], true)): ?>
                     <div class="mb-3 d-none" id="boxEleve">
-                        <label class="form-label">Safidio ny mpianatra</label>
+                        <label class="form-label"><?= htmlspecialchars(tr('Safidio ny mpianatra', 'Choisir l\'élève')) ?></label>
                         <select name="mpianatra_id" class="form-select">
                             <?php foreach ($students as $s): ?>
                                 <option value="<?= (int)$s['id'] ?>"><?= htmlspecialchars($s['anarana'].' '.$s['fanampiny'].' ('.$s['kilasy'].')') ?></option>
@@ -226,7 +226,7 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
                         </select>
                     </div>
                     <div class="mb-3 d-none" id="boxKilasy">
-                        <label class="form-label">Safidio ny kilasy</label>
+                        <label class="form-label"><?= htmlspecialchars(tr('Safidio ny kilasy', 'Choisir la classe')) ?></label>
                         <select name="kilasy_sel" class="form-select">
                             <?php foreach ($classes as $c): ?>
                                 <option value="<?= htmlspecialchars($c) ?>"><?= htmlspecialchars($c) ?></option>
@@ -235,26 +235,26 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
                     </div>
                     <?php endif; ?>
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Lohateny</label>
+                        <label class="form-label fw-bold"><?= htmlspecialchars(tr('Lohateny', 'Objet')) ?></label>
                         <input type="text" name="sujet" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Hafatra</label>
+                        <label class="form-label fw-bold"><?= htmlspecialchars(tr('Hafatra', 'Message')) ?></label>
                         <textarea name="votoaty" rows="4" class="form-control" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> Alefa</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> <?= htmlspecialchars(tr('Alefa', 'Envoyer')) ?></button>
                 </form>
             </div>
         </div>
     <?php elseif ($tab === 'sent'): ?>
         <div class="list-group shadow-sm">
             <?php if (empty($sentRows)): ?>
-                <div class="list-group-item text-muted text-center py-4">Tsy mbola nisy hafatra nalefa.</div>
+                <div class="list-group-item text-muted text-center py-4"><?= htmlspecialchars(tr('Tsy mbola nisy hafatra nalefa.', 'Aucun message envoyé.')) ?></div>
             <?php else: foreach ($sentRows as $m): ?>
                 <a href="?tab=sent&id=<?= (int)$m['id'] ?>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                     <div>
                         <strong><?= htmlspecialchars($m['sujet']) ?></strong>
-                        <br><small class="text-muted">Ho an'i: <?= htmlspecialchars(get_recipient_label($pdo, $m['recipient_role'], (int)$m['recipient_id'])) ?></small>
+                        <br><small class="text-muted"><?= htmlspecialchars(tr("Ho an'i:", 'À :')) ?> <?= htmlspecialchars(get_recipient_label($pdo, $m['recipient_role'], (int)$m['recipient_id'])) ?></small>
                     </div>
                     <small class="text-muted"><?= date('d/m H:i', strtotime($m['created_at'])) ?></small>
                 </a>
@@ -263,13 +263,13 @@ $classes = in_array($currentRole, ['admin', 'mpampianatra'], true)
     <?php else: ?>
         <div class="list-group shadow-sm">
             <?php if (empty($inboxRows)): ?>
-                <div class="list-group-item text-muted text-center py-4">Tsy misy hafatra voaray mbola.</div>
+                <div class="list-group-item text-muted text-center py-4"><?= htmlspecialchars(tr('Tsy misy hafatra voaray mbola.', 'Aucun message reçu.')) ?></div>
             <?php else: foreach ($inboxRows as $m): ?>
                 <a href="?tab=inbox&id=<?= (int)$m['id'] ?>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center <?= (int)$m['voavaky'] === 0 ? 'list-group-item-primary fw-bold' : '' ?>">
                     <div>
-                        <?php if ((int)$m['voavaky'] === 0): ?><span class="badge bg-primary me-1">Vaovao</span><?php endif; ?>
+                        <?php if ((int)$m['voavaky'] === 0): ?><span class="badge bg-primary me-1"><?= htmlspecialchars(tr('Vaovao', 'Nouveau')) ?></span><?php endif; ?>
                         <?= htmlspecialchars($m['sujet']) ?>
-                        <br><small class="text-muted fw-normal">Avy amin'i: <?= htmlspecialchars($m['sender_name']) ?> (<?= htmlspecialchars($m['sender_role']) ?>)</small>
+                        <br><small class="text-muted fw-normal"><?= htmlspecialchars(tr("Avy amin'i:", 'De :')) ?> <?= htmlspecialchars($m['sender_name']) ?> (<?= htmlspecialchars($m['sender_role']) ?>)</small>
                     </div>
                     <small class="text-muted fw-normal"><?= date('d/m H:i', strtotime($m['created_at'])) ?></small>
                 </a>

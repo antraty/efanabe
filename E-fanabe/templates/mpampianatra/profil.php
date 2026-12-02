@@ -29,17 +29,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Changement de mot de passe
     if (!empty($_POST['tenimiafina_vaovao'])) {
         if (!password_verify($_POST['tenimiafina_taloha'], $prof['tenimiafina'])) {
-            $hafatra = '<div class="alert alert-danger">Tenimiafina taloha diso.</div>';
+            $hafatra = '<div class="alert alert-danger">' . htmlspecialchars(tr('Tenimiafina taloha diso.', 'Ancien mot de passe incorrect.')) . '</div>';
         } else {
             $tenimiafina = password_hash($_POST['tenimiafina_vaovao'], PASSWORD_DEFAULT);
             $pdo->prepare("UPDATE mpampianatra SET finday=?, mailaka=?, adiresy=?, sary=?, tenimiafina=? WHERE id=?")
                 ->execute([$finday, $mailaka ?: null, $adiresy, $sary, $tenimiafina, $prof_id]);
-            $hafatra = '<div class="alert alert-success">Mombamomba voavaly soa aman-tsara!</div>';
+            $hafatra = '<div class="alert alert-success">' . htmlspecialchars(tr('Mombamomba voavaly soa aman-tsara!', 'Profil mis à jour avec succès !')) . '</div>';
         }
     } else {
         $pdo->prepare("UPDATE mpampianatra SET finday=?, mailaka=?, adiresy=?, sary=? WHERE id=?")
             ->execute([$finday, $mailaka ?: null, $adiresy, $sary, $prof_id]);
-        $hafatra = '<div class="alert alert-success">Mombamomba voavaly soa aman-tsara!</div>';
+        $hafatra = '<div class="alert alert-success">' . htmlspecialchars(tr('Mombamomba voavaly soa aman-tsara!', 'Profil mis à jour avec succès !')) . '</div>';
     }
     // Rafraîchir
     $stmt = $pdo->prepare("SELECT * FROM mpampianatra WHERE id=?");
@@ -50,11 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $avatar = '/templates/mpitantana/rakitra_sary/mpampianatra/'.htmlspecialchars($prof['sary'] ?? '');
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil – Mpampianatra</title>
+    <title><?= htmlspecialchars(t('my_profile')) ?> – <?= htmlspecialchars(t('role_prof')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -65,7 +65,7 @@ $avatar = '/templates/mpitantana/rakitra_sary/mpampianatra/'.htmlspecialchars($p
 <?php include("../sisiny_mpampianatra.php"); ?>
 <main class="votoaty" id="votoaty">
 <div class="container">
-    <h2 class="mb-4"><i class="fas fa-id-card me-2"></i>Profil ahy</h2>
+    <h2 class="mb-4"><i class="fas fa-id-card me-2"></i><?= htmlspecialchars(t('my_profile')) ?></h2>
     <?php if ($hafatra) echo $hafatra; ?>
     <div class="row g-4">
         <div class="col-md-3 text-center">
@@ -83,41 +83,41 @@ $avatar = '/templates/mpitantana/rakitra_sary/mpampianatra/'.htmlspecialchars($p
         <div class="col-md-9">
             <form class="row g-3" method="post" enctype="multipart/form-data">
                 <div class="col-md-6">
-                    <label class="form-label text-muted">Anarana</label>
+                    <label class="form-label text-muted"><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></label>
                     <p class="form-control-plaintext fw-bold"><?= htmlspecialchars($prof['anarana']) ?></p>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label text-muted">Solon'anarana</label>
+                    <label class="form-label text-muted"><?= htmlspecialchars(t('username')) ?></label>
                     <p class="form-control-plaintext fw-bold"><?= htmlspecialchars($prof['solonanarana']) ?></p>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Nomeraon-telefaonina</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Nomeraon-telefaonina', 'Téléphone')) ?></label>
                     <input type="tel" class="form-control" name="finday" value="<?= htmlspecialchars($prof['finday'] ?? '') ?>">
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Mailaka (Email)</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Mailaka (Email)', 'Email')) ?></label>
                     <input type="email" class="form-control" name="mailaka" value="<?= htmlspecialchars($prof['mailaka'] ?? '') ?>" placeholder="exemple@email.mg">
                 </div>
                 <div class="col-md-12">
-                    <label class="form-label">Adiresy</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Adiresy', 'Adresse')) ?></label>
                     <input type="text" class="form-control" name="adiresy" value="<?= htmlspecialchars($prof['adiresy'] ?? '') ?>">
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Sary vaovao</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Sary vaovao', 'Nouvelle photo')) ?></label>
                     <input type="file" class="form-control" name="sary" accept="image/*">
                 </div>
                 <hr>
-                <h6><i class="fas fa-lock me-2"></i>Hanova tenimiafina (avelao foana raha tsy te hanova)</h6>
+                <h6><i class="fas fa-lock me-2"></i><?= htmlspecialchars(tr('Hanova tenimiafina (avelao foana raha tsy te hanova)', 'Changer le mot de passe (laisser vide si inchangé)')) ?></h6>
                 <div class="col-md-4">
-                    <label class="form-label">Tenimiafina taloha</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Tenimiafina taloha', 'Ancien mot de passe')) ?></label>
                     <input type="password" class="form-control" name="tenimiafina_taloha">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Tenimiafina vaovao</label>
+                    <label class="form-label"><?= htmlspecialchars(tr('Tenimiafina vaovao', 'Nouveau mot de passe')) ?></label>
                     <input type="password" class="form-control" name="tenimiafina_vaovao">
                 </div>
                 <div class="col-12">
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Tehirizo</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i><?= htmlspecialchars(t('save')) ?></button>
                 </div>
             </form>
         </div>

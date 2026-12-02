@@ -10,13 +10,17 @@ endrika = Jinja2Templates(directory="endrika/takelaka")
 
 boty = Mpamantatra()
 
+
 @fampiharana.get("/", response_class=HTMLResponse)
 async def fandraisana(request: Request):
-    return endrika.TemplateResponse("fandraisana_mod.html", {"request": request})
+    return endrika.TemplateResponse(request, "fandraisana_mod.html")
+
 
 @fampiharana.post("/manontany")
 async def manontany(request: Request):
     tahiry = await request.json()
-    fanontaniana = tahiry.get("fanontaniana")
-    valiny = boty.valio(fanontaniana)
+    fanontaniana = tahiry.get("fanontaniana", "")
+    lang = tahiry.get("lang", "mg")
+    context = tahiry.get("context") or {}
+    valiny = boty.valio(fanontaniana, preferred_lang=lang, context=context)
     return {"valiny": valiny}

@@ -27,7 +27,7 @@ $queries = [
 
 if (!isset($queries[$type])) {
     http_response_code(400);
-    die('Karazana fanondranana tsy fantatra.');
+    die(tr('Karazana fanondranana tsy fantatra.', 'Type d\'export inconnu.'));
 }
 
 $rows = $pdo->query($queries[$type]['sql'])->fetchAll(PDO::FETCH_ASSOC);

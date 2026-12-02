@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fanamarinana = $pdo->prepare("SELECT id FROM mpianatra WHERE solonanarana = ?");
     $fanamarinana->execute([$solonanarana]);
     if ($fanamarinana->fetch()) {
-        $hafatra = '<div class="alert alert-danger">Ce nom d\'utilisateur existe déjà.</div>';
+        $hafatra = '<div class="alert alert-danger">' . htmlspecialchars(tr("Efa misy mampiasa io solon'anarana io.", "Ce nom d'utilisateur existe déjà.")) . '</div>';
     } else {
         $fanoratra = $pdo->prepare("INSERT INTO mpianatra
             (anarana, fanampiny, daty_nahaterahana, lahy_vavy, ray, reny, finday_ray, finday_reny, mailaka_ray, mailaka_reny, adiresy, kilasy, taom_pianarana, solonanarana, tenimiafina, sary)
@@ -52,19 +52,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $adiresy, $kilasy, $taom_pianarana, $solonanarana, $tenimiafina, $anarana_sary
         ]);
         if ($ok) {
-            $hafatra = '<div class="alert alert-success"><i class="fas fa-check-circle me-1"></i>Mpianatra voasoratra soa aman-tsara!</div>';
+            $hafatra = '<div class="alert alert-success"><i class="fas fa-check-circle me-1"></i>' . htmlspecialchars(tr("Mpianatra voasoratra soa aman-tsara!", "Élève inscrit avec succès !")) . '</div>';
         } else {
-            $hafatra = '<div class="alert alert-danger">Nisy olana tamin\'ny fisoratana anarana.</div>';
+            $hafatra = '<div class="alert alert-danger">' . htmlspecialchars(tr("Nisy olana tamin'ny fisoratana anarana.", "Erreur lors de l'inscription.")) . '</div>';
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fisoratana anarana mpianatra</title>
+    <title><?= htmlspecialchars(tr('Fisoratana anarana mpianatra', 'Inscription élève')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -75,80 +75,80 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php include("../sisiny_mpitantana.php"); ?>
 <main class="votoaty" id="votoaty">
     <div class="container py-4">
-        <h2><i class="fas fa-user-plus me-2"></i>Fisoratana anarana mpianatra</h2>
+        <h2><i class="fas fa-user-plus me-2"></i><?= htmlspecialchars(tr('Fisoratana anarana mpianatra', 'Inscription élève')) ?></h2>
         <?php if ($hafatra) echo $hafatra; ?>
         <form class="row g-3 mt-2" method="post" enctype="multipart/form-data" autocomplete="off">
             <?= csrf_field() ?>
             <div class="col-md-6">
-                <label class="form-label">Anarana</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></label>
                 <input type="text" class="form-control" name="anarana" required>
             </div>
             <div class="col-md-6">
-                <label class="form-label">Fanampiny</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Fanampiny', 'Prénom')) ?></label>
                 <input type="text" class="form-control" name="fanampiny" required>
             </div>
             <div class="col-md-6">
-                <label class="form-label">Daty nahaterahana</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Daty nahaterahana', 'Date de naissance')) ?></label>
                 <input type="date" class="form-control" name="daty_nahaterahana" required>
             </div>
             <div class="col-md-6">
-                <label class="form-label">Lahy/Vavy</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Lahy/Vavy', 'Sexe')) ?></label>
                 <select class="form-select" name="lahy_vavy" required>
-                    <option value="lahy">Lahy</option>
-                    <option value="vavy">Vavy</option>
+                    <option value="lahy"><?= htmlspecialchars(tr('Lahy', 'Garçon')) ?></option>
+                    <option value="vavy"><?= htmlspecialchars(tr('Vavy', 'Fille')) ?></option>
                 </select>
             </div>
             <div class="col-md-6">
-                <label class="form-label">Anarana kilasy <span class="text-danger">*</span></label>
+                <label class="form-label"><?= htmlspecialchars(tr('Anarana kilasy', 'Classe')) ?> <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" name="kilasy" placeholder="Ex: 4ème, L1, Terminale..." required>
             </div>
             <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fas fa-calendar me-1"></i>Taom-pianarana <span class="text-danger">*</span></label>
+                <label class="form-label fw-bold"><i class="fas fa-calendar me-1"></i><?= htmlspecialchars(t('school_year')) ?> <span class="text-danger">*</span></label>
                 <?= select_taom_pianarana('taom_pianarana', $taom_courant, 'form-select') ?>
-                <small class="text-muted">Taom-pianarana ankehitriny : <strong><?= htmlspecialchars($taom_courant) ?></strong></small>
+                <small class="text-muted"><?= htmlspecialchars(tr('Taom-pianarana ankehitriny :', 'Année scolaire en cours :')) ?> <strong><?= htmlspecialchars($taom_courant) ?></strong></small>
             </div>
             <div class="col-md-6">
-                <label class="form-label">Anarana ray</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Anarana ray', 'Nom du père')) ?></label>
                 <input type="text" class="form-control" name="ray">
             </div>
             <div class="col-md-6">
-                <label class="form-label">Anarana reny</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Anarana reny', 'Nom de la mère')) ?></label>
                 <input type="text" class="form-control" name="reny">
             </div>
             <div class="col-md-6">
-                <label class="form-label">Nomeraon-telefaonina ray</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Nomeraon-telefaonina ray', 'Téléphone du père')) ?></label>
                 <input type="tel" class="form-control" name="finday_ray">
             </div>
             <div class="col-md-6">
-                <label class="form-label">Mailaka ray (Email père)</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Mailaka ray', 'Email du père')) ?></label>
                 <input type="email" class="form-control" name="mailaka_ray" placeholder="pere@email.mg">
             </div>
             <div class="col-md-6">
-                <label class="form-label">Nomeraon-telefaonina reny</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Nomeraon-telefaonina reny', 'Téléphone de la mère')) ?></label>
                 <input type="tel" class="form-control" name="finday_reny">
             </div>
             <div class="col-md-6">
-                <label class="form-label">Mailaka reny (Email mère)</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Mailaka reny', 'Email de la mère')) ?></label>
                 <input type="email" class="form-control" name="mailaka_reny" placeholder="mere@email.mg">
             </div>
             <div class="col-md-6">
-                <label class="form-label">Adiresy</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Adiresy', 'Adresse')) ?></label>
                 <input type="text" class="form-control" name="adiresy">
             </div>
             <div class="col-md-6">
-                <label class="form-label"><span class="text-danger">*</span> Solon'anarana (Username)</label>
+                <label class="form-label"><span class="text-danger">*</span> <?= htmlspecialchars(t('username')) ?></label>
                 <input type="text" class="form-control" name="solonanarana" required>
             </div>
             <div class="col-md-6">
-                <label class="form-label"><span class="text-danger">*</span> Tenimiafina</label>
+                <label class="form-label"><span class="text-danger">*</span> <?= htmlspecialchars(t('password')) ?></label>
                 <input type="password" class="form-control" name="tenimiafina" required>
             </div>
             <div class="col-md-6">
-                <label class="form-label">Sary (photo de profil)</label>
+                <label class="form-label"><?= htmlspecialchars(tr('Sary (tsy voatery)', 'Photo de profil (optionnel)')) ?></label>
                 <input type="file" class="form-control" name="sary" accept="image/*">
             </div>
             <div class="col-12">
-                <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Tehirizo</button>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i><?= htmlspecialchars(t('save')) ?></button>
             </div>
         </form>
     </div>

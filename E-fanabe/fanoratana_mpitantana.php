@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/config/lang.php';
 $success = $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -9,16 +10,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tenimiafina2 = $_POST['tenimiafina2'] ?? '';
 
     if (!$anarana || !$mailaka || !$tenimiafina || !$tenimiafina2) {
-        $error = "Fenoina avokoa ny saha rehetra.";
+        $error = tr("Fenoina avokoa ny saha rehetra.", "Veuillez remplir tous les champs.");
     } elseif (!filter_var($mailaka, FILTER_VALIDATE_EMAIL)) {
-        $error = "Tsy azo raisina ny adiresy mailaka.";
+        $error = tr("Tsy azo raisina ny adiresy mailaka.", "Adresse email invalide.");
     } elseif ($tenimiafina !== $tenimiafina2) {
-        $error = "Tsy mifanaraka ny tenimiafinao.";
+        $error = tr("Tsy mifanaraka ny tenimiafinao.", "Les mots de passe ne correspondent pas.");
     } else {
         $stmt = $pdo->prepare("SELECT id FROM admins WHERE mailaka = ?");
         $stmt->execute([$mailaka]);
         if ($stmt->fetch()) {
-            $error = "Efa niasa ity mailaka ity.";
+            $error = tr("Efa niasa ity mailaka ity.", "Cet email est déjà utilisé.");
         } else {
             $hash = password_hash($tenimiafina, PASSWORD_DEFAULT);
             $stmt = $pdo->prepare("INSERT INTO admins (anarana, mailaka, tenimiafina) VALUES (?, ?, ?)");
@@ -30,10 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
-    <title>Fanoratana mpitantana</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars(tr('Fanoratana mpitantana', 'Création administrateur')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <?php include __DIR__ . '/templates/pwa_head.php'; ?>
 </head>
@@ -42,39 +44,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="row justify-content-center">
         <div class="col-md-5">
             <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0">Fanoratana Mpitantana</h3>
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0 fs-5"><?= htmlspecialchars(tr('Fanoratana Mpitantana', 'Inscription Administrateur')) ?></h3>
+                    <?= render_lang_switcher('header') ?>
                 </div>
                 <div class="card-body">
                     <?php if($success): ?>
-                        <div class="alert alert-success"><?= $success ?></div>
+                        <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
                     <?php endif; ?>
                     <?php if($error): ?>
-                        <div class="alert alert-danger"><?= $error ?></div>
+                        <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
                     <?php endif; ?>
                     <form method="post">
                         <div class="mb-3">
-                            <label class="form-label">Anarana</label>
+                            <label class="form-label"><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></label>
                             <input type="text" name="anarana" class="form-control" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Adiresy mailaka</label>
+                            <label class="form-label"><?= htmlspecialchars(tr('Adiresy mailaka', 'Adresse email')) ?></label>
                             <input type="email" name="mailaka" class="form-control" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Tenimiafina</label>
+                            <label class="form-label"><?= htmlspecialchars(t('password')) ?></label>
                             <input type="password" name="tenimiafina" class="form-control" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Hanamarina tenimiafina</label>
+                            <label class="form-label"><?= htmlspecialchars(tr('Hanamarina tenimiafina', 'Confirmer le mot de passe')) ?></label>
                             <input type="password" name="tenimiafina2" class="form-control" required>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Hisoratra</button>
+                        <button type="submit" class="btn btn-primary w-100"><?= htmlspecialchars(tr('Hisoratra', 'S\'inscrire')) ?></button>
                     </form>
                     <br>
-                    <a href="/templates/fidirana.php"><button type="submit" class="btn btn-primary w-100">Hiditra</button></a>
+                    <a href="/templates/fidirana.php" class="btn btn-outline-primary w-100"><?= htmlspecialchars(t('login_btn')) ?></a>
                 </div>
-
+            </div>
+        </div>
     </div>
 </div>
 </body>

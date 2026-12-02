@@ -5,6 +5,7 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+require_once __DIR__ . '/lang.php';
 
 /**
  * Vérifie que l'utilisateur est connecté et possède un des rôles autorisés.
@@ -40,6 +41,6 @@ function verify_csrf(): void
     $token = $_POST['csrf_token'] ?? '';
     if (!$token || !hash_equals(csrf_token(), $token)) {
         http_response_code(403);
-        die('Fangatahana tsy azo antoka (Jeton CSRF invalide).');
+        die(t('csrf_invalid'));
     }
 }

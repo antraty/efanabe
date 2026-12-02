@@ -50,11 +50,11 @@ try {
 } catch (Throwable $e) {}
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Fanabe – Mpianatra</title>
+    <title>E-Fanabe – <?= htmlspecialchars(t('role_student')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -69,12 +69,12 @@ try {
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
                 <h2 class="mb-0">
                     <i class="fas fa-graduation-cap text-primary me-2"></i>
-                    Tongasoa <?= htmlspecialchars($nom) ?>
+                    <?= htmlspecialchars(tr('Tongasoa', 'Bienvenue')) ?> <?= htmlspecialchars($nom) ?>
                     <small class="text-muted fs-5">(<?= htmlspecialchars($kilasy) ?>)</small>
                 </h2>
                 <?php if ($nb_unread > 0): ?>
                     <a href="hafatra.php" class="btn btn-sm btn-danger">
-                        <i class="fas fa-envelope me-1"></i> <?= $nb_unread ?> hafatra vaovao
+                        <i class="fas fa-envelope me-1"></i> <?= $nb_unread ?> <?= htmlspecialchars(tr('hafatra vaovao', 'nouveau(x) message(s)')) ?>
                     </a>
                 <?php endif; ?>
             </div>
@@ -83,18 +83,18 @@ try {
                 <?php if ((int)$ecolage_statut['efa_voaloa'] === 1): ?>
                     <div class="alert alert-success d-flex align-items-center">
                         <i class="fas fa-check-circle fa-2x me-3"></i>
-                        <div>Ecolage (<?= htmlspecialchars($ecolage_statut['volana'].' '.$ecolage_statut['taona']) ?>): <strong>efa voaloa</strong>. Misaotra!</div>
+                        <div><?= htmlspecialchars(tr('Ecolage', 'Écolage')) ?> (<?= htmlspecialchars($ecolage_statut['volana'].' '.$ecolage_statut['taona']) ?>): <strong><?= htmlspecialchars(tr('efa voaloa', 'payé')) ?></strong>. <?= htmlspecialchars(tr('Misaotra!', 'Merci !')) ?></div>
                     </div>
                 <?php else: ?>
                     <div class="alert alert-warning d-flex align-items-center">
                         <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
-                        <div>Ecolage (<?= htmlspecialchars($ecolage_statut['volana'].' '.$ecolage_statut['taona']) ?>): <strong>tsy mbola voaloa</strong>.</div>
+                        <div><?= htmlspecialchars(tr('Ecolage', 'Écolage')) ?> (<?= htmlspecialchars($ecolage_statut['volana'].' '.$ecolage_statut['taona']) ?>): <strong><?= htmlspecialchars(tr('tsy mbola voaloa', 'non payé')) ?></strong>.</div>
                     </div>
                 <?php endif; ?>
             <?php else: ?>
                 <div class="alert alert-info d-flex align-items-center">
                     <i class="fas fa-coins fa-2x me-3"></i>
-                    <div>Tsy mbola misy fandoavana écolage voasoratra.</div>
+                    <div><?= htmlspecialchars(tr('Tsy mbola misy fandoavana écolage voasoratra.', 'Aucun paiement d\'écolage enregistré.')) ?></div>
                 </div>
             <?php endif; ?>
 
@@ -102,11 +102,11 @@ try {
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm">
                         <div class="card-header bg-primary text-white">
-                            <i class="fas fa-calendar-day me-2"></i>Fandaharana manaraka
+                            <i class="fas fa-calendar-day me-2"></i><?= htmlspecialchars(tr('Fandaharana manaraka', 'Prochains cours')) ?>
                         </div>
                         <div class="card-body p-0">
                             <?php if (empty($fandaharana_kilasy)): ?>
-                                <p class="text-muted text-center py-3 px-3">Tsy misy fandaharana manaraka.</p>
+                                <p class="text-muted text-center py-3 px-3"><?= htmlspecialchars(tr('Tsy misy fandaharana manaraka.', 'Aucun cours à venir.')) ?></p>
                             <?php else: ?>
                                 <ul class="list-group list-group-flush">
                                     <?php foreach ($fandaharana_kilasy as $f): ?>
@@ -124,7 +124,7 @@ try {
                             <?php endif; ?>
                         </div>
                         <div class="card-footer">
-                            <a href="fandaharam_potoana.php" class="btn btn-sm btn-outline-primary w-100">Fandaharana rehetra</a>
+                            <a href="fandaharam_potoana.php" class="btn btn-sm btn-outline-primary w-100"><?= htmlspecialchars(tr('Fandaharana rehetra', 'Tout l\'emploi du temps')) ?></a>
                         </div>
                     </div>
                 </div>
@@ -132,11 +132,11 @@ try {
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm">
                         <div class="card-header bg-success text-white">
-                            <i class="fas fa-star me-2"></i>Naoty farany
+                            <i class="fas fa-star me-2"></i><?= htmlspecialchars(tr('Naoty farany', 'Dernières notes')) ?>
                         </div>
                         <div class="card-body p-0">
                             <?php if (empty($naoty_farany)): ?>
-                                <p class="text-muted text-center py-3 px-3">Tsy mbola misy naoty.</p>
+                                <p class="text-muted text-center py-3 px-3"><?= htmlspecialchars(tr('Tsy mbola misy naoty.', 'Aucune note.')) ?></p>
                             <?php else: ?>
                                 <ul class="list-group list-group-flush">
                                     <?php foreach ($naoty_farany as $n): ?>
@@ -154,7 +154,7 @@ try {
                             <?php endif; ?>
                         </div>
                         <div class="card-footer">
-                            <a href="bulletin.php" class="btn btn-sm btn-outline-success w-100">Jereo bulletin</a>
+                            <a href="bulletin.php" class="btn btn-sm btn-outline-success w-100"><?= htmlspecialchars(tr('Jereo bulletin', 'Voir le bulletin')) ?></a>
                         </div>
                     </div>
                 </div>
@@ -162,11 +162,11 @@ try {
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm">
                         <div class="card-header bg-warning text-dark">
-                            <i class="fas fa-bell me-2"></i>Fampahafantarana
+                            <i class="fas fa-bell me-2"></i><?= htmlspecialchars(tr('Fampahafantarana', 'Actualités')) ?>
                         </div>
                         <div class="card-body p-0">
                             <?php if (empty($vaovao_list)): ?>
-                                <p class="text-muted text-center py-3 px-3">Tsy misy vaovao.</p>
+                                <p class="text-muted text-center py-3 px-3"><?= htmlspecialchars(tr('Tsy misy vaovao.', 'Aucune actualité.')) ?></p>
                             <?php else: ?>
                                 <ul class="list-group list-group-flush">
                                     <?php foreach ($vaovao_list as $v): ?>
@@ -185,22 +185,22 @@ try {
             <div class="row g-3 mt-2">
                 <div class="col-6 col-md-3">
                     <a href="naoty.php" class="btn btn-outline-primary w-100 py-3">
-                        <i class="fas fa-list-ol fa-lg d-block mb-1"></i> Naoty ahy
+                        <i class="fas fa-list-ol fa-lg d-block mb-1"></i> <?= htmlspecialchars(t('my_grades')) ?>
                     </a>
                 </div>
                 <div class="col-6 col-md-3">
                     <a href="bulletin.php" class="btn btn-outline-success w-100 py-3">
-                        <i class="fas fa-file-alt fa-lg d-block mb-1"></i> Bulletin
+                        <i class="fas fa-file-alt fa-lg d-block mb-1"></i> <?= htmlspecialchars(tr('Bulletin', 'Bulletin')) ?>
                     </a>
                 </div>
                 <div class="col-6 col-md-3">
                     <a href="hafatra.php" class="btn btn-outline-danger w-100 py-3">
-                        <i class="fas fa-comments fa-lg d-block mb-1"></i> Hafatra <?= $nb_unread > 0 ? "({$nb_unread})" : '' ?>
+                        <i class="fas fa-comments fa-lg d-block mb-1"></i> <?= htmlspecialchars(t('messages')) ?> <?= $nb_unread > 0 ? "({$nb_unread})" : '' ?>
                     </a>
                 </div>
                 <div class="col-6 col-md-3">
                     <a href="../chatbot.php" class="btn btn-outline-secondary w-100 py-3">
-                        <i class="fas fa-robot fa-lg d-block mb-1"></i> Boty Malagasy
+                        <i class="fas fa-robot fa-lg d-block mb-1"></i> <?= htmlspecialchars(t('chatbot')) ?>
                     </a>
                 </div>
             </div>

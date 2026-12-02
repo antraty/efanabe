@@ -34,11 +34,11 @@ $fanontaniana->execute($params);
 $profs = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lisitry ny Mpampianatra</title>
+    <title><?= htmlspecialchars(tr('Lisitry ny Mpampianatra', 'Liste des Professeurs')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -51,18 +51,18 @@ $profs = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
 <main class="votoaty" id="votoaty">
     <div class="container-fluid py-3">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <h2><i class="fas fa-users me-2"></i>Lisitry ny Mpampianatra</h2>
+            <h2><i class="fas fa-users me-2"></i><?= htmlspecialchars(tr('Lisitry ny Mpampianatra', 'Liste des Professeurs')) ?></h2>
             <a href="fanoratana_mpampianatra.php" class="btn btn-success">
-                <i class="fas fa-plus me-1"></i>Hanampy mpampianatra
+                <i class="fas fa-plus me-1"></i><?= htmlspecialchars(tr('Hanampy mpampianatra', 'Ajouter un professeur')) ?>
             </a>
         </div>
 
         <!-- Filtres -->
         <form method="get" id="filtreForm" class="row g-2 mb-3 align-items-end">
             <div class="col-auto">
-                <label class="form-label mb-1"><i class="fas fa-book me-1"></i>Taranja</label>
+                <label class="form-label mb-1"><i class="fas fa-book me-1"></i><?= htmlspecialchars(t('subject')) ?></label>
                 <select class="form-select form-select-sm" name="taranja" onchange="this.form.submit()">
-                    <option value="">Taranja rehetra</option>
+                    <option value=""><?= htmlspecialchars(tr('Taranja rehetra', 'Toutes les matières')) ?></option>
                     <?php foreach ($tarianja_dispo as $t): ?>
                     <option value="<?= htmlspecialchars($t) ?>" <?= $taranja_filtre === $t ? 'selected' : '' ?>>
                         <?= htmlspecialchars($t) ?>
@@ -71,20 +71,20 @@ $profs = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
                 </select>
             </div>
             <div class="col-auto">
-                <label class="form-label mb-1">Hitady</label>
+                <label class="form-label mb-1"><?= htmlspecialchars(tr('Hitady', 'Rechercher')) ?></label>
                 <input type="search" name="q" class="form-control form-control-sm" value="<?= htmlspecialchars($search) ?>"
-                       placeholder="Anarana...">
+                       placeholder="<?= htmlspecialchars(tr('Anarana...', 'Nom...')) ?>">
             </div>
             <div class="col-auto">
                 <button type="submit" class="btn btn-sm btn-primary">
-                    <i class="fas fa-filter me-1"></i>Hamafio
+                    <i class="fas fa-filter me-1"></i><?= htmlspecialchars(t('filter')) ?>
                 </button>
-                <a href="lisitra_mpampianatra.php" class="btn btn-sm btn-outline-secondary ms-1">Reset</a>
+                <a href="lisitra_mpampianatra.php" class="btn btn-sm btn-outline-secondary ms-1"><?= htmlspecialchars(tr('Reset', 'Réinitialiser')) ?></a>
             </div>
         </form>
 
         <div class="mb-2">
-            <span class="badge bg-primary"><?= count($profs) ?> mpampianatra</span>
+            <span class="badge bg-primary"><?= count($profs) ?> <?= htmlspecialchars(tr('mpampianatra', 'professeur(s)')) ?></span>
             <?php if ($taranja_filtre): ?>
             <span class="badge bg-info ms-1"><i class="fas fa-book me-1"></i><?= htmlspecialchars($taranja_filtre) ?></span>
             <?php endif; ?>
@@ -96,16 +96,16 @@ $profs = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
                     <table class="table table-hover mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>Sary</th>
-                                <th>Anarana</th>
-                                <th>Fanampiny</th>
+                                <th><?= htmlspecialchars(tr('Sary', 'Photo')) ?></th>
+                                <th><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></th>
+                                <th><?= htmlspecialchars(tr('Fanampiny', 'Prénom')) ?></th>
                                 <th>CIN</th>
-                                <th>Daty nahaterahana</th>
-                                <th>Sexe</th>
-                                <th>Telefaona</th>
-                                <th>Taranja</th>
-                                <th>Fahatongavana</th>
-                                <th>Hetsika</th>
+                                <th><?= htmlspecialchars(tr('Daty nahaterahana', 'Date de naissance')) ?></th>
+                                <th><?= htmlspecialchars(tr('Sexe', 'Sexe')) ?></th>
+                                <th><?= htmlspecialchars(tr('Telefaona', 'Téléphone')) ?></th>
+                                <th><?= htmlspecialchars(t('subject')) ?></th>
+                                <th><?= htmlspecialchars(tr('Fahatongavana', 'Présences')) ?></th>
+                                <th><?= htmlspecialchars(tr('Hetsika', 'Actions')) ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -145,14 +145,14 @@ $profs = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
                                        class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
                                     <a href="fafana_mpampianatra.php?id=<?= $p['id'] ?>"
                                        class="btn btn-sm btn-outline-danger"
-                                       onclick="return confirm('Tena hofafana ve?');"><i class="fas fa-trash"></i></a>
+                                       onclick="return confirm('<?= htmlspecialchars(tr('Tena hofafana ve?', 'Voulez-vous vraiment supprimer ?'), ENT_QUOTES) ?>');"><i class="fas fa-trash"></i></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
                         <?php if (empty($profs)): ?>
                             <tr>
                                 <td colspan="10" class="text-center text-muted py-4">
-                                    <i class="fas fa-info-circle me-1"></i>Tsy misy mpampianatra hita.
+                                    <i class="fas fa-info-circle me-1"></i><?= htmlspecialchars(tr('Tsy misy mpampianatra hita.', 'Aucun professeur trouvé.')) ?>
                                 </td>
                             </tr>
                         <?php endif; ?>

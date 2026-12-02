@@ -31,20 +31,20 @@ $stmt->execute($params);
 $agenda_events = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $agenda_role = 'mpampianatra';
-$agenda_title = 'Fandaharam-potoana (Mpampianatra)';
+$agenda_title = tr('Fandaharam-potoana (Mpampianatra)', 'Emploi du temps (Professeur)');
 
 ob_start();
 ?>
 <form method="get" class="row g-2 mb-3 align-items-end">
     <div class="col-auto">
-        <label class="form-label mb-1 small fw-bold"><i class="fas fa-calendar me-1"></i>Taom-pianarana</label>
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-calendar me-1"></i><?= htmlspecialchars(t('school_year')) ?></label>
         <?= select_taom_pianarana('taom_pianarana', $taom, 'form-select form-select-sm') ?>
     </div>
     <?php if (!empty($classes_prof)): ?>
     <div class="col-auto">
-        <label class="form-label mb-1 small fw-bold"><i class="fas fa-users me-1"></i>Kilasy</label>
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-users me-1"></i><?= htmlspecialchars(t('class')) ?></label>
         <select name="kilasy" class="form-select form-select-sm" onchange="this.form.submit()">
-            <option value="">Kilasy rehetra</option>
+            <option value=""><?= htmlspecialchars(tr('Kilasy rehetra', 'Toutes les classes')) ?></option>
             <?php foreach ($classes_prof as $c): ?>
                 <option value="<?= htmlspecialchars($c) ?>" <?= $kilasy_filtre === $c ? 'selected' : '' ?>><?= htmlspecialchars($c) ?></option>
             <?php endforeach; ?>
@@ -52,18 +52,18 @@ ob_start();
     </div>
     <?php endif; ?>
     <div class="col-auto">
-        <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-filter me-1"></i>Hamafio</button>
+        <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-filter me-1"></i><?= htmlspecialchars(t('filter')) ?></button>
     </div>
 </form>
 <?php
 $agenda_filters_html = ob_get_clean();
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fandaharam-potoana Professeur</title>
+    <title><?= htmlspecialchars(t('schedule')) ?> - <?= htmlspecialchars(t('role_prof')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">

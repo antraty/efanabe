@@ -8,7 +8,7 @@ $stmt = $pdo->prepare("SELECT * FROM mpianatra WHERE id=?");
 $stmt->execute([$id]);
 $mpianatra = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$mpianatra) { echo "Mpianatra tsy hita."; exit; }
+if (!$mpianatra) { echo htmlspecialchars(tr('Mpianatra tsy hita.', 'Élève introuvable.')); exit; }
 
 $hafatra = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $chk = $pdo->prepare("SELECT id FROM mpianatra WHERE solonanarana = ? AND id != ?");
     $chk->execute([$solonanarana, $id]);
     if ($solonanarana === '' || $chk->fetch()) {
-        $hafatra = '<div class="alert alert-danger">Efa misy mampiasa io solon\'anarana io na foana.</div>';
+        $hafatra = '<div class="alert alert-danger">' . htmlspecialchars(tr("Efa misy mampiasa io solon'anarana io na foana.", "Ce nom d'utilisateur est déjà utilisé ou vide.")) . '</div>';
     } else {
         // Upload photo
         $anarana_sary = $mpianatra['sary'] ?? null;
@@ -60,17 +60,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: lisitra_mpianatra.php?ok=1');
             exit;
         } else {
-            $hafatra = '<div class="alert alert-danger">Nisy olana tamin\'ny fanavaozana.</div>';
+            $hafatra = '<div class="alert alert-danger">' . htmlspecialchars(tr("Nisy olana tamin'ny fanavaozana.", "Erreur lors de la mise à jour.")) . '</div>';
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ovaina mpianatra</title>
+    <title><?= htmlspecialchars(tr('Ovaina mpianatra', 'Modifier l\'élève')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -81,63 +81,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php include("../sisiny_mpitantana.php"); ?>
 <main class="votoaty" id="votoaty">
 <div class="container">
-    <h2 class="mb-4"><i class="fas fa-user-edit me-2"></i>Ovaina mpianatra</h2>
+    <h2 class="mb-4"><i class="fas fa-user-edit me-2"></i><?= htmlspecialchars(tr('Ovaina mpianatra', 'Modifier l\'élève')) ?></h2>
     <?php if ($hafatra) echo $hafatra; ?>
     <form class="row g-3" method="post" enctype="multipart/form-data">
         <?= csrf_field() ?>
         <div class="col-md-6">
-            <label class="form-label">Anarana</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></label>
             <input type="text" class="form-control" name="anarana" value="<?= htmlspecialchars($mpianatra['anarana']) ?>" required>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Fanampiny</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Fanampiny', 'Prénom')) ?></label>
             <input type="text" class="form-control" name="fanampiny" value="<?= htmlspecialchars($mpianatra['fanampiny']) ?>" required>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Daty nahaterahana</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Daty nahaterahana', 'Date de naissance')) ?></label>
             <input type="date" class="form-control" name="daty_nahaterahana" value="<?= htmlspecialchars($mpianatra['daty_nahaterahana']) ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Lahy/Vavy</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Lahy/Vavy', 'Sexe')) ?></label>
             <select class="form-select" name="lahy_vavy">
-                <option value="lahy" <?= $mpianatra['lahy_vavy']==='lahy'?'selected':'' ?>>Lahy</option>
-                <option value="vavy" <?= $mpianatra['lahy_vavy']==='vavy'?'selected':'' ?>>Vavy</option>
+                <option value="lahy" <?= $mpianatra['lahy_vavy']==='lahy'?'selected':'' ?>><?= htmlspecialchars(tr('Lahy', 'Masculin')) ?></option>
+                <option value="vavy" <?= $mpianatra['lahy_vavy']==='vavy'?'selected':'' ?>><?= htmlspecialchars(tr('Vavy', 'Féminin')) ?></option>
             </select>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Kilasy</label>
+            <label class="form-label"><?= htmlspecialchars(t('class')) ?></label>
             <input type="text" class="form-control" name="kilasy" value="<?= htmlspecialchars($mpianatra['kilasy']) ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Finday Ray/Ray Aman-dreny</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Finday Ray/Ray Aman-dreny', 'Téléphone du parent')) ?></label>
             <input type="tel" class="form-control" name="finday_ray" value="<?= htmlspecialchars($mpianatra['finday_ray'] ?? '') ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Mailaka Ray (Email père)</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Mailaka Ray', 'Email du père')) ?></label>
             <input type="email" class="form-control" name="mailaka_ray" value="<?= htmlspecialchars($mpianatra['mailaka_ray'] ?? '') ?>" placeholder="ray@email.mg">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Mailaka Reny (Email mère)</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Mailaka Reny', 'Email de la mère')) ?></label>
             <input type="email" class="form-control" name="mailaka_reny" value="<?= htmlspecialchars($mpianatra['mailaka_reny'] ?? '') ?>" placeholder="reny@email.mg">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Solon'anarana (Username)</label>
+            <label class="form-label"><?= htmlspecialchars(t('username')) ?></label>
             <input type="text" class="form-control" name="solonanarana" value="<?= htmlspecialchars($mpianatra['solonanarana'] ?? '') ?>" required>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Tenimiafina vaovao <small class="text-muted">(avelao foana raha tsy ovaina)</small></label>
+            <label class="form-label"><?= htmlspecialchars(tr('Tenimiafina vaovao', 'Nouveau mot de passe')) ?> <small class="text-muted">(<?= htmlspecialchars(tr('avelao foana raha tsy ovaina', 'laisser vide pour ne pas modifier')) ?>)</small></label>
             <input type="password" class="form-control" name="tenimiafina_vaovao" autocomplete="new-password" placeholder="••••••••">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Sary vaovao (optionnel)</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Sary vaovao (tsy voatery)', 'Nouvelle photo (optionnel)')) ?></label>
             <input type="file" class="form-control" name="sary" accept="image/*">
             <?php if (!empty($mpianatra['sary'])): ?>
-                <small class="text-muted">Sary ankehitriny: <?= htmlspecialchars($mpianatra['sary']) ?></small>
+                <small class="text-muted"><?= htmlspecialchars(tr('Sary ankehitriny:', 'Photo actuelle :')) ?> <?= htmlspecialchars($mpianatra['sary']) ?></small>
             <?php endif; ?>
         </div>
         <div class="col-12 d-flex gap-2">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Tehirizo</button>
-            <a href="lisitra_mpianatra.php" class="btn btn-secondary">Hiala</a>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i><?= htmlspecialchars(t('save')) ?></button>
+            <a href="lisitra_mpianatra.php" class="btn btn-secondary"><?= htmlspecialchars(t('cancel')) ?></a>
         </div>
     </form>
 </div>

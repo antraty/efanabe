@@ -80,18 +80,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['csv_file'])) {
         }
         fclose($handle);
         log_action($pdo, 'IMPORT_CSV', "Import mpianatra: {$imported} nampidirina, {$skipped} tsy tafiditra");
-        $message = "<div class='alert alert-success'>Vita ny fanafarana : <strong>{$imported}</strong> mpianatra tafiditra ({$skipped} tsy voaray na efa misy).</div>";
+        $message = "<div class='alert alert-success'>" . htmlspecialchars(tr('Vita ny fanafarana :', 'Importation terminée :')) . " <strong>{$imported}</strong> " . htmlspecialchars(tr("mpianatra tafiditra ({$skipped} tsy voaray na efa misy).", "élève(s) importé(s) ({$skipped} ignoré(s) ou déjà existant(s)).")) . "</div>";
     } else {
-        $message = "<div class='alert alert-danger'>Misy olana ny rakitra CSV nalefa.</div>";
+        $message = "<div class='alert alert-danger'>" . htmlspecialchars(tr('Misy olana ny rakitra CSV nalefa.', 'Erreur lors de l\'envoi du fichier CSV.')) . "</div>";
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hanafatra Mpianatra (Import CSV)</title>
+    <title><?= htmlspecialchars(tr('Hanafatra Mpianatra (Import CSV)', 'Importer des élèves (CSV)')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -103,8 +103,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['csv_file'])) {
 <main class="votoaty" id="votoaty">
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2><i class="fas fa-file-import me-2"></i> Hanafatra Mpianatra (CSV)</h2>
-        <a href="?template=1" class="btn btn-outline-primary"><i class="fas fa-download me-1"></i> Haka modely CSV</a>
+        <h2><i class="fas fa-file-import me-2"></i> <?= htmlspecialchars(tr('Hanafatra Mpianatra (CSV)', 'Importer des élèves (CSV)')) ?></h2>
+        <a href="?template=1" class="btn btn-outline-primary"><i class="fas fa-download me-1"></i> <?= htmlspecialchars(tr('Haka modely CSV', 'Télécharger le modèle CSV')) ?></a>
     </div>
     <?= $message ?>
     <div class="card shadow-sm">
@@ -112,11 +112,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['csv_file'])) {
             <form method="post" enctype="multipart/form-data">
                 <?= csrf_field() ?>
                 <div class="mb-3">
-                    <label class="form-label">Rakitra CSV (misaraka amin'ny <code>;</code> na <code>,</code>)</label>
+                    <label class="form-label"><?= htmlspecialchars(tr("Rakitra CSV (misaraka amin'ny ; na ,)", 'Fichier CSV (séparateur ; ou ,)')) ?></label>
                     <input type="file" name="csv_file" accept=".csv,text/csv" class="form-control" required>
                 </div>
-                <button type="submit" class="btn btn-success"><i class="fas fa-upload me-1"></i> Hanafatra</button>
-                <a href="lisitra_mpianatra.php" class="btn btn-secondary">Hiverina</a>
+                <button type="submit" class="btn btn-success"><i class="fas fa-upload me-1"></i> <?= htmlspecialchars(tr('Hanafatra', 'Importer')) ?></button>
+                <a href="lisitra_mpianatra.php" class="btn btn-secondary"><?= htmlspecialchars(t('back')) ?></a>
             </form>
         </div>
     </div>

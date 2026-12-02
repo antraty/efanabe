@@ -271,7 +271,7 @@ foreach ($agenda_events as $ev) {
         <h2 class="mb-0"><i class="fas fa-calendar-alt text-primary me-2"></i><?= htmlspecialchars($agenda_title) ?></h2>
         <?php if ($agenda_role === 'admin' && !empty($agenda_add_url)): ?>
             <a href="<?= htmlspecialchars($agenda_add_url) ?>" class="btn btn-success btn-sm">
-                <i class="fas fa-plus me-1"></i>Hanampy fandaharana
+                <i class="fas fa-plus me-1"></i><?= htmlspecialchars(tr('Hanampy fandaharana', 'Ajouter un événement')) ?>
             </a>
         <?php endif; ?>
     </div>
@@ -282,12 +282,12 @@ foreach ($agenda_events as $ev) {
         <!-- Barre d'outils Google Agenda -->
         <div class="gcal-toolbar">
             <div class="gcal-nav-group">
-                <button type="button" class="btn btn-outline-secondary btn-sm" id="gcalTodayBtn">Anio</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="gcalTodayBtn"><?= htmlspecialchars(tr('Anio', "Aujourd'hui")) ?></button>
                 <div class="btn-group btn-group-sm">
-                    <button type="button" class="btn btn-outline-secondary" id="gcalPrevBtn" title="Teo aloha">
+                    <button type="button" class="btn btn-outline-secondary" id="gcalPrevBtn" title="<?= htmlspecialchars(tr('Teo aloha', 'Précédent')) ?>">
                         <i class="fas fa-chevron-left"></i>
                     </button>
-                    <button type="button" class="btn btn-outline-secondary" id="gcalNextBtn" title="Manaraka">
+                    <button type="button" class="btn btn-outline-secondary" id="gcalNextBtn" title="<?= htmlspecialchars(tr('Manaraka', 'Suivant')) ?>">
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
@@ -297,25 +297,25 @@ foreach ($agenda_events as $ev) {
 
             <div class="btn-group btn-group-sm" role="group">
                 <button type="button" class="btn btn-outline-primary active" data-gcal-view="week">
-                    <i class="fas fa-calendar-week me-1"></i>Herinandro
+                    <i class="fas fa-calendar-week me-1"></i><?= htmlspecialchars(tr('Herinandro', 'Semaine')) ?>
                 </button>
                 <button type="button" class="btn btn-outline-primary" data-gcal-view="day">
-                    <i class="fas fa-calendar-day me-1"></i>Andro
+                    <i class="fas fa-calendar-day me-1"></i><?= htmlspecialchars(tr('Andro', 'Jour')) ?>
                 </button>
                 <button type="button" class="btn btn-outline-primary" data-gcal-view="list">
-                    <i class="fas fa-list me-1"></i>Lisitra
+                    <i class="fas fa-list me-1"></i><?= htmlspecialchars(tr('Lisitra', 'Liste')) ?>
                 </button>
             </div>
         </div>
 
         <!-- Légende des types -->
         <div class="gcal-legend">
-            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#1a73e8"></span> Fampianarana</span>
-            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#d93025"></span> Fanadinana</span>
-            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#188038"></span> Fihaonana</span>
-            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#8e24aa"></span> Hetsika manokana</span>
+            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#1a73e8"></span> <?= htmlspecialchars(tr('Fampianarana', 'Cours')) ?></span>
+            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#d93025"></span> <?= htmlspecialchars(tr('Fanadinana', 'Examen')) ?></span>
+            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#188038"></span> <?= htmlspecialchars(tr('Fihaonana', 'Réunion')) ?></span>
+            <span class="gcal-legend-item"><span class="gcal-dot" style="background:#8e24aa"></span> <?= htmlspecialchars(tr('Hetsika manokana', 'Événement')) ?></span>
             <?php if ($agenda_role === 'admin'): ?>
-                <span class="ms-auto text-muted d-none d-md-inline"><i class="fas fa-mouse-pointer me-1"></i>Tsindrio ny ora foana hanampiana, na tsindrio ny hetsika hijerena ny antsipiriany</span>
+                <span class="ms-auto text-muted d-none d-md-inline"><i class="fas fa-mouse-pointer me-1"></i><?= htmlspecialchars(tr('Tsindrio ny ora foana hanampiana, na tsindrio ny hetsika hijerena ny antsipiriany', 'Cliquez sur une heure libre pour ajouter, ou sur un événement pour les détails')) ?></span>
             <?php endif; ?>
         </div>
 
@@ -333,11 +333,11 @@ foreach ($agenda_events as $ev) {
         <div class="modal-content">
             <div class="modal-header" id="gcalModalHeader">
                 <h5 class="modal-title" id="gcalModalTitle"></h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Hidio"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= htmlspecialchars(tr('Hidio', 'Fermer')) ?>"></button>
             </div>
             <div class="modal-body" id="gcalModalBody"></div>
             <div class="modal-footer" id="gcalModalFooter">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hidio</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal"><?= htmlspecialchars(tr('Hidio', 'Fermer')) ?></button>
             </div>
         </div>
     </div>
@@ -348,10 +348,32 @@ foreach ($agenda_events as $ev) {
     const EVENTS = <?= json_encode($events_json, JSON_UNESCAPED_UNICODE) ?>;
     const ROLE = <?= json_encode($agenda_role) ?>;
     const ADD_URL = <?= json_encode($agenda_add_url ?? '') ?>;
+    const LANG = <?= json_encode(current_lang()) ?>;
 
-    const DAYS_MG = ['Alahady', 'Alatsinainy', 'Talata', 'Alarobia', 'Alakamisy', 'Zoma', 'Sabotsy'];
-    const DAYS_SHORT = ['Alah', 'Alat', 'Tal', 'Alar', 'Alak', 'Zom', 'Sab'];
-    const MONTHS_MG = ['Janoary','Febroary','Martsa','Aprily','Mey','Jona','Jolay','Aogositra','Septambra','Oktobra','Novambra','Desambra'];
+    const DAYS_MG = LANG === 'fr'
+        ? ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
+        : ['Alahady', 'Alatsinainy', 'Talata', 'Alarobia', 'Alakamisy', 'Zoma', 'Sabotsy'];
+    const DAYS_SHORT = LANG === 'fr'
+        ? ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
+        : ['Alah', 'Alat', 'Tal', 'Alar', 'Alak', 'Zom', 'Sab'];
+    const MONTHS_MG = LANG === 'fr'
+        ? ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre']
+        : ['Janoary','Febroary','Martsa','Aprily','Mey','Jona','Jolay','Aogositra','Septambra','Oktobra','Novambra','Desambra'];
+    const LBL = LANG === 'fr' ? {
+        hour: 'Heure', viewDay: 'Voir ce jour', roomShort: 'Salle', classLbl: 'Classe',
+        roomLbl: 'Salle', emptyPeriod: 'Aucun événement durant cette période',
+        type: 'Type :', date: 'Date :', time: 'Heure :', classCol: 'Classe :',
+        profCol: 'Professeur :', roomCol: 'Salle :', yearCol: 'Année scolaire :',
+        noteCol: 'Remarque :', edit: 'Modifier', del: 'Supprimer', delConfirm: 'Supprimer cet événement ?',
+        close: 'Fermer'
+    } : {
+        hour: 'Ora', viewDay: 'Hijery ity andro ity', roomShort: 'Sal', classLbl: 'Kilasy',
+        roomLbl: 'Efitrano', emptyPeriod: 'Tsy misy fandaharana mandritra ity fe-potoana ity',
+        type: 'Karazana :', date: 'Daty :', time: 'Ora :', classCol: 'Kilasy :',
+        profCol: 'Mpampianatra :', roomCol: 'Efitrano :', yearCol: 'Taom-pianarana :',
+        noteCol: 'Fanamarihana :', edit: 'Ovaina', del: 'Fafana', delConfirm: 'Hofafana ve?',
+        close: 'Hidio'
+    };
 
     const START_HOUR = 7;
     const END_HOUR = 18;
@@ -466,11 +488,11 @@ foreach ($agenda_events as $ev) {
 
         // En-tête des jours
         html += `<div class="gcal-header-row" style="grid-template-columns:${colTemplate};">`;
-        html += `<div class="gcal-time-gutter-head">Ora</div>`;
+        html += `<div class="gcal-time-gutter-head">${LBL.hour}</div>`;
         for (const d of days) {
             const dStr = fmtDate(d);
             const isToday = dStr === todayStr ? 'is-today' : '';
-            html += `<div class="gcal-day-head ${isToday}" data-jump-day="${dStr}" title="Hijery ity andro ity">
+            html += `<div class="gcal-day-head ${isToday}" data-jump-day="${dStr}" title="${LBL.viewDay}">
                 <div class="gcal-day-name">${DAYS_SHORT[d.getDay()]}</div>
                 <div class="gcal-day-num">${d.getDate()}</div>
             </div>`;
@@ -528,17 +550,17 @@ foreach ($agenda_events as $ev) {
                     const parts = [];
                     if (ev.kilasy) parts.push(ev.kilasy);
                     if (ev.profs) parts.push(ev.profs);
-                    if (ev.efitrano) parts.push('Sal: ' + ev.efitrano);
+                    if (ev.efitrano) parts.push(LBL.roomShort + ': ' + ev.efitrano);
                     meta = parts.join(' • ');
                 } else if (ROLE === 'mpampianatra') {
                     const parts = [];
-                    if (ev.kilasy) parts.push('Kilasy: ' + ev.kilasy);
-                    if (ev.efitrano) parts.push('Efitrano: ' + ev.efitrano);
+                    if (ev.kilasy) parts.push(LBL.classLbl + ': ' + ev.kilasy);
+                    if (ev.efitrano) parts.push(LBL.roomLbl + ': ' + ev.efitrano);
                     meta = parts.join(' • ');
                 } else {
                     const parts = [];
                     if (ev.profs) parts.push(ev.profs);
-                    if (ev.efitrano) parts.push('Sal: ' + ev.efitrano);
+                    if (ev.efitrano) parts.push(LBL.roomShort + ': ' + ev.efitrano);
                     meta = parts.join(' • ');
                 }
 
@@ -601,7 +623,7 @@ foreach ($agenda_events as $ev) {
         if (filtered.length === 0) {
             listContainer.innerHTML = `<div class="text-center text-muted py-5">
                 <i class="fas fa-calendar-times fa-2x mb-2 d-block"></i>
-                Tsy misy fandaharana mandritra ity fe-potoana ity (${startStr} → ${endStr}).
+                ${LBL.emptyPeriod} (${startStr} → ${endStr}).
             </div>`;
             return;
         }
@@ -649,26 +671,26 @@ foreach ($agenda_events as $ev) {
 
         document.getElementById('gcalModalBody').innerHTML = `
             <table class="table table-sm table-borderless mb-0">
-                <tr><th style="width:130px">Karazana :</th><td><span class="badge bg-primary">${esc(ev.karazana)}</span></td></tr>
-                <tr><th>Daty :</th><td>${esc(ev.daty)}</td></tr>
-                <tr><th>Ora :</th><td><strong>${esc(ev.ora_manomboka)} - ${esc(ev.ora_mifarana)}</strong></td></tr>
-                ${ev.kilasy ? `<tr><th>Kilasy :</th><td><span class="badge bg-secondary">${esc(ev.kilasy)}</span></td></tr>` : ''}
-                ${ev.profs ? `<tr><th>Mpampianatra :</th><td>${esc(ev.profs)}</td></tr>` : ''}
-                ${ev.efitrano ? `<tr><th>Efitrano :</th><td>${esc(ev.efitrano)}</td></tr>` : ''}
-                ${ev.taom_pianarana ? `<tr><th>Taom-pianarana :</th><td>${esc(ev.taom_pianarana)}</td></tr>` : ''}
-                ${ev.fanamarihana ? `<tr><th>Fanamarihana :</th><td>${esc(ev.fanamarihana)}</td></tr>` : ''}
+                <tr><th style="width:130px">${LBL.type}</th><td><span class="badge bg-primary">${esc(ev.karazana)}</span></td></tr>
+                <tr><th>${LBL.date}</th><td>${esc(ev.daty)}</td></tr>
+                <tr><th>${LBL.time}</th><td><strong>${esc(ev.ora_manomboka)} - ${esc(ev.ora_mifarana)}</strong></td></tr>
+                ${ev.kilasy ? `<tr><th>${LBL.classCol}</th><td><span class="badge bg-secondary">${esc(ev.kilasy)}</span></td></tr>` : ''}
+                ${ev.profs ? `<tr><th>${LBL.profCol}</th><td>${esc(ev.profs)}</td></tr>` : ''}
+                ${ev.efitrano ? `<tr><th>${LBL.roomCol}</th><td>${esc(ev.efitrano)}</td></tr>` : ''}
+                ${ev.taom_pianarana ? `<tr><th>${LBL.yearCol}</th><td>${esc(ev.taom_pianarana)}</td></tr>` : ''}
+                ${ev.fanamarihana ? `<tr><th>${LBL.noteCol}</th><td>${esc(ev.fanamarihana)}</td></tr>` : ''}
             </table>
         `;
 
         const footer = document.getElementById('gcalModalFooter');
         if (ROLE === 'admin') {
             footer.innerHTML = `
-                <a href="ovaina_fandaharana.php?id=${ev.id}" class="btn btn-primary btn-sm"><i class="fas fa-edit me-1"></i>Ovaina</a>
-                <a href="fafana_fandaharana.php?id=${ev.id}" class="btn btn-danger btn-sm" onclick="return confirm('Hofafana ve?');"><i class="fas fa-trash me-1"></i>Fafana</a>
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hidio</button>
+                <a href="ovaina_fandaharana.php?id=${ev.id}" class="btn btn-primary btn-sm"><i class="fas fa-edit me-1"></i>${LBL.edit}</a>
+                <a href="fafana_fandaharana.php?id=${ev.id}" class="btn btn-danger btn-sm" onclick="return confirm('${LBL.delConfirm}');"><i class="fas fa-trash me-1"></i>${LBL.del}</a>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">${LBL.close}</button>
             `;
         } else {
-            footer.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hidio</button>`;
+            footer.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">${LBL.close}</button>`;
         }
 
         const modalEl = document.getElementById('gcalEventModal');

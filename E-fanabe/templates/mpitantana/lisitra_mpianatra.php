@@ -30,11 +30,11 @@ $fanontaniana->execute($params);
 $mpianatra_rehetra = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lisitry ny Mpianatra</title>
+    <title><?= htmlspecialchars(tr('Lisitry ny Mpianatra', 'Liste des Élèves')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -47,22 +47,22 @@ $mpianatra_rehetra = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
 <main class="votoaty" id="votoaty">
     <div class="container-fluid py-3">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <h2><i class="fas fa-users me-2"></i>Lisitry ny Mpianatra</h2>
+            <h2><i class="fas fa-users me-2"></i><?= htmlspecialchars(tr('Lisitry ny Mpianatra', 'Liste des Élèves')) ?></h2>
             <a href="fanoratana_mpianatra.php" class="btn btn-success btn-sm">
-                <i class="fas fa-plus me-1"></i>Hanampy mpianatra
+                <i class="fas fa-plus me-1"></i><?= htmlspecialchars(tr('Hanampy mpianatra', 'Ajouter un élève')) ?>
             </a>
         </div>
 
         <!-- Filtres -->
         <form method="get" id="filtreForm" class="row g-2 mb-3 align-items-end">
             <div class="col-auto">
-                <label class="form-label mb-1"><i class="fas fa-calendar me-1"></i>Taom-pianarana</label>
+                <label class="form-label mb-1"><i class="fas fa-calendar me-1"></i><?= htmlspecialchars(t('school_year')) ?></label>
                 <?= select_taom_pianarana('taom_pianarana', $taom, 'form-select form-select-sm') ?>
             </div>
             <div class="col-auto">
-                <label class="form-label mb-1"><i class="fas fa-users me-1"></i>Kilasy</label>
+                <label class="form-label mb-1"><i class="fas fa-users me-1"></i><?= htmlspecialchars(t('class')) ?></label>
                 <select class="form-select form-select-sm" name="kilasy">
-                    <option value="">Kilasy rehetra</option>
+                    <option value=""><?= htmlspecialchars(tr('Kilasy rehetra', 'Toutes les classes')) ?></option>
                     <?php foreach ($kilasy_liste as $kilasy): ?>
                     <option value="<?= htmlspecialchars($kilasy) ?>" <?= $kilasy_voafantina === $kilasy ? 'selected' : '' ?>>
                         <?= htmlspecialchars($kilasy) ?>
@@ -72,26 +72,26 @@ $mpianatra_rehetra = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
             </div>
             <div class="col-auto">
                 <button type="submit" class="btn btn-sm btn-primary">
-                    <i class="fas fa-filter me-1"></i>Hamafio
+                    <i class="fas fa-filter me-1"></i><?= htmlspecialchars(t('filter')) ?>
                 </button>
             </div>
             <div class="col-auto ms-auto">
                 <input type="search" id="searchMpianatra" class="form-control form-control-sm"
-                       placeholder="Hitady anarana..." style="width:180px;">
+                       placeholder="<?= htmlspecialchars(tr('Hitady anarana...', 'Rechercher un nom...')) ?>" style="width:180px;">
             </div>
             <div class="col-auto d-flex gap-1">
                 <a href="export_csv.php?type=mpianatra&taom_pianarana=<?= urlencode($taom) ?>" class="btn btn-sm btn-outline-primary">
                     <i class="fas fa-file-export me-1"></i>CSV
                 </a>
                 <a href="import_mpianatra.php" class="btn btn-sm btn-outline-secondary">
-                    <i class="fas fa-file-import me-1"></i>Import
+                    <i class="fas fa-file-import me-1"></i><?= htmlspecialchars(tr('Import', 'Importer')) ?>
                 </a>
             </div>
         </form>
 
         <!-- Badge résumé -->
         <div class="mb-2">
-            <span class="badge bg-success"><?= count($mpianatra_rehetra) ?> mpianatra</span>
+            <span class="badge bg-success"><?= count($mpianatra_rehetra) ?> <?= htmlspecialchars(tr('mpianatra', 'élève(s)')) ?></span>
             <span class="badge bg-primary ms-1"><?= htmlspecialchars($taom) ?></span>
             <?php if ($kilasy_voafantina): ?>
             <span class="badge bg-secondary ms-1"><?= htmlspecialchars($kilasy_voafantina) ?></span>
@@ -104,18 +104,18 @@ $mpianatra_rehetra = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
                     <table class="table table-hover mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>Sary</th>
-                                <th>Anarana</th>
-                                <th>Fanampiny</th>
-                                <th>Daty nahaterahana</th>
-                                <th>Sexe</th>
-                                <th>Tel. ray</th>
-                                <th>Tel. reny</th>
-                                <th>Kilasy</th>
-                                <th>Taom-pianarana</th>
-                                <th>Fahatongavana</th>
-                                <th>Écolage</th>
-                                <th>Hetsika</th>
+                                <th><?= htmlspecialchars(tr('Sary', 'Photo')) ?></th>
+                                <th><?= htmlspecialchars(tr('Anarana', 'Nom')) ?></th>
+                                <th><?= htmlspecialchars(tr('Fanampiny', 'Prénom')) ?></th>
+                                <th><?= htmlspecialchars(tr('Daty nahaterahana', 'Date de naissance')) ?></th>
+                                <th><?= htmlspecialchars(tr('Sexe', 'Sexe')) ?></th>
+                                <th><?= htmlspecialchars(tr('Tel. ray', 'Tél. père')) ?></th>
+                                <th><?= htmlspecialchars(tr('Tel. reny', 'Tél. mère')) ?></th>
+                                <th><?= htmlspecialchars(t('class')) ?></th>
+                                <th><?= htmlspecialchars(t('school_year')) ?></th>
+                                <th><?= htmlspecialchars(tr('Fahatongavana', 'Présences')) ?></th>
+                                <th><?= htmlspecialchars(tr('Écolage', 'Écolage')) ?></th>
+                                <th><?= htmlspecialchars(tr('Hetsika', 'Actions')) ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -139,28 +139,28 @@ $mpianatra_rehetra = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
                                 <td><span class="badge bg-primary"><?= htmlspecialchars($mpianatra['taom_pianarana'] ?? '') ?></span></td>
                                 <td>
                                     <a href="fampidirana_fahatarana.php?sokajy=mpianatra&id_persona=<?= $mpianatra['id'] ?>"
-                                        class="btn btn-sm btn-outline-secondary" title="Fampidirana fahatongavana">
+                                        class="btn btn-sm btn-outline-secondary" title="<?= htmlspecialchars(tr('Fampidirana fahatongavana', 'Saisir retard / absence')) ?>">
                                         <i class="fas fa-clock"></i>
                                     </a>
                                 </td>
                                 <td>
                                     <a href="ecolage_mpianatra.php?id=<?= $mpianatra['id'] ?>"
-                                       class="btn btn-sm btn-outline-info" title="Historique écolage">
+                                       class="btn btn-sm btn-outline-info" title="<?= htmlspecialchars(tr('Tantaran\'ny écolage', 'Historique écolage')) ?>">
                                         <i class="fas fa-money-check"></i>
                                     </a>
                                 </td>
                                 <td class="text-nowrap">
                                     <a href="bulletin.php?id=<?= $mpianatra['id'] ?>"
-                                       class="btn btn-sm btn-outline-success" title="Bulletin">
+                                       class="btn btn-sm btn-outline-success" title="<?= htmlspecialchars(tr('Bulletin', 'Bulletin')) ?>">
                                         <i class="fas fa-file-alt"></i>
                                     </a>
                                     <a href="ovaina_mpianatra.php?id=<?= $mpianatra['id'] ?>"
-                                       class="btn btn-sm btn-outline-primary" title="Ovaina">
+                                       class="btn btn-sm btn-outline-primary" title="<?= htmlspecialchars(tr('Ovaina', 'Modifier')) ?>">
                                         <i class="fas fa-edit"></i>
                                     </a>
                                     <a href="fafana_mpianatra.php?id=<?= $mpianatra['id'] ?>"
                                        class="btn btn-sm btn-outline-danger"
-                                       onclick="return confirm('Tena hofafana ve?');" title="Fafana">
+                                       onclick="return confirm('<?= htmlspecialchars(tr('Tena hofafana ve?', 'Voulez-vous vraiment supprimer ?'), ENT_QUOTES) ?>');" title="<?= htmlspecialchars(tr('Fafana', 'Supprimer')) ?>">
                                         <i class="fas fa-trash"></i>
                                     </a>
                                 </td>
@@ -169,7 +169,7 @@ $mpianatra_rehetra = $fanontaniana->fetchAll(PDO::FETCH_ASSOC);
                         <?php if (empty($mpianatra_rehetra)): ?>
                             <tr>
                                 <td colspan="12" class="text-center text-muted py-4">
-                                    <i class="fas fa-info-circle me-1"></i>Tsy misy mpianatra amin'ity taom-pianarana ity (<?= htmlspecialchars($taom) ?>).
+                                    <i class="fas fa-info-circle me-1"></i><?= htmlspecialchars(tr("Tsy misy mpianatra amin'ity taom-pianarana ity", "Aucun élève pour cette année scolaire")) ?> (<?= htmlspecialchars($taom) ?>).
                                 </td>
                             </tr>
                         <?php endif; ?>

@@ -18,28 +18,28 @@ $stmt->execute([$kilasy, $taom]);
 $agenda_events = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $agenda_role = 'mpianatra';
-$agenda_title = 'Fandaharam-potoana (Kilasy ' . $kilasy . ')';
+$agenda_title = tr('Fandaharam-potoana', 'Emploi du temps') . ' (' . t('class') . ' ' . $kilasy . ')';
 
 ob_start();
 ?>
 <form method="get" class="row g-2 mb-3 align-items-end">
     <div class="col-auto">
-        <label class="form-label mb-1 small fw-bold"><i class="fas fa-calendar me-1"></i>Taom-pianarana</label>
+        <label class="form-label mb-1 small fw-bold"><i class="fas fa-calendar me-1"></i><?= htmlspecialchars(t('school_year')) ?></label>
         <?= select_taom_pianarana('taom_pianarana', $taom, 'form-select form-select-sm') ?>
     </div>
     <div class="col-auto">
-        <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-filter me-1"></i>Hamafio</button>
+        <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-filter me-1"></i><?= htmlspecialchars(t('filter')) ?></button>
     </div>
 </form>
 <?php
 $agenda_filters_html = ob_get_clean();
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fandaharam-potoana</title>
+    <title><?= htmlspecialchars(t('schedule')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">

@@ -7,9 +7,10 @@ $stmt = $pdo->prepare("SELECT * FROM fandaharana WHERE id=?");
 $stmt->execute([$id]);
 $f = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$f) { echo "Fandaharana tsy hita."; exit; }
+if (!$f) { echo htmlspecialchars(tr('Fandaharana tsy hita.', 'Événement introuvable.')); exit; }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf();
     $lohateny = $_POST['lohateny'];
     $karazana = $_POST['karazana'];
     $daty = $_POST['daty'];
@@ -27,11 +28,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="<?= current_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ovaina fandaharam-potoana</title>
+    <title><?= htmlspecialchars(tr('Ovaina fandaharam-potoana', 'Modifier un événement')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -42,52 +43,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php include("../sisiny_mpitantana.php"); ?>
 <main class="votoaty" id="votoaty">
 <div class="container py-3">
-    <h2 class="mb-4"><i class="fas fa-edit me-2"></i> Ovaina fandaharam-potoana</h2>
+    <h2 class="mb-4"><i class="fas fa-edit me-2"></i> <?= htmlspecialchars(tr('Ovaina fandaharam-potoana', 'Modifier un événement')) ?></h2>
     <form class="row g-3" method="post" autocomplete="off">
+        <?= csrf_field() ?>
         <div class="col-md-6">
-            <label class="form-label">Lohateny</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Lohateny', 'Titre')) ?></label>
             <input type="text" class="form-control" name="lohateny" value="<?= htmlspecialchars($f['lohateny']) ?>" required>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Karazana</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Karazana', 'Type')) ?></label>
             <select class="form-select" name="karazana">
-                <option <?= $f['karazana']=='Fampianarana'?'selected':'' ?>>Fampianarana</option>
-                <option <?= $f['karazana']=='Fanadinana'?'selected':'' ?>>Fanadinana</option>
-                <option <?= $f['karazana']=='Fihaonana'?'selected':'' ?>>Fihaonana</option>
-                <option <?= $f['karazana']=='Hetsika manokana'?'selected':'' ?>>Hetsika manokana</option>
+                <option value="Fampianarana" <?= $f['karazana']=='Fampianarana'?'selected':'' ?>><?= htmlspecialchars(tr('Fampianarana', 'Cours')) ?></option>
+                <option value="Fanadinana" <?= $f['karazana']=='Fanadinana'?'selected':'' ?>><?= htmlspecialchars(tr('Fanadinana', 'Examen')) ?></option>
+                <option value="Fihaonana" <?= $f['karazana']=='Fihaonana'?'selected':'' ?>><?= htmlspecialchars(tr('Fihaonana', 'Réunion')) ?></option>
+                <option value="Hetsika manokana" <?= $f['karazana']=='Hetsika manokana'?'selected':'' ?>><?= htmlspecialchars(tr('Hetsika manokana', 'Événement spécial')) ?></option>
             </select>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Daty</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Daty', 'Date')) ?></label>
             <input type="date" class="form-control" name="daty" value="<?= htmlspecialchars($f['daty']) ?>" required>
         </div>
         <div class="col-md-3">
-            <label class="form-label">Ora manomboka</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Ora manomboka', 'Heure de début')) ?></label>
             <input type="time" class="form-control" name="ora_manomboka" value="<?= htmlspecialchars($f['ora_manomboka']) ?>" required>
         </div>
         <div class="col-md-3">
-            <label class="form-label">Ora mifarana</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Ora mifarana', 'Heure de fin')) ?></label>
             <input type="time" class="form-control" name="ora_mifarana" value="<?= htmlspecialchars($f['ora_mifarana']) ?>" required>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Laharana efitrano</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Laharana efitrano', 'Salle')) ?></label>
             <input type="text" class="form-control" name="efitrano" value="<?= htmlspecialchars($f['efitrano']) ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Mpampianatra</label>
+            <label class="form-label"><?= htmlspecialchars(t('role_prof')) ?></label>
             <input type="text" class="form-control" name="mpampianatra" value="<?= htmlspecialchars($f['mpampianatra']) ?>">
         </div>
         <div class="col-md-6">
-            <label class="form-label">Kilasy</label>
+            <label class="form-label"><?= htmlspecialchars(t('class')) ?></label>
             <input type="text" class="form-control" name="kilasy" value="<?= htmlspecialchars($f['kilasy']) ?>">
         </div>
         <div class="col-md-12">
-            <label class="form-label">Fanamarihana (tsy voatery)</label>
+            <label class="form-label"><?= htmlspecialchars(tr('Fanamarihana (tsy voatery)', 'Remarque (optionnel)')) ?></label>
             <textarea class="form-control" rows="2" name="fanamarihana"><?= htmlspecialchars($f['fanamarihana']) ?></textarea>
         </div>
         <div class="col-12">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Tehirizo</button>
-            <a href="lisitra_fandaharana.php" class="btn btn-secondary">Hiverina</a>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> <?= htmlspecialchars(t('save')) ?></button>
+            <a href="lisitra_fandaharana.php" class="btn btn-secondary"><?= htmlspecialchars(t('back')) ?></a>
         </div>
     </form>
 </div>
